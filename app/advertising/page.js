@@ -80,11 +80,11 @@ export default function Achieve() {
       </section>
 
       <section className="ad-box pe-box">
-        <h2><Glyph name="megaphone" size={34} /> My Marketplace</h2>
-        <p className="pe-bul"><Glyph name="idxTarget" size={20} /><span><b>My Digests</b> <i>(Private)</i><br />Select filters to <b>curate</b> <i>(organize, submit, view)</i> your custom tables of <b className="cw-red">No-Cost</b> and <b>Premier</b> listings in the <a href="/calendar">Find Section</a>:</span></p>
+        <h2><img src="/icons/cesar/megaphone.png" alt="" width="44" height="44" className="pe-mega" /> My Marketplace</h2>
+        <p className="pe-bul"><img src="/icons/cesar/digest-target.png" alt="" width="24" height="24" className="pe-ico-fig" /><span><b>My Digests</b> <i>(Private)</i><br />Select filters to <b>curate</b> <i>(organize, submit, view)</i> your custom tables of <b className="cw-red">No-Cost</b> and <b>Premier</b> listings in the <a href="/calendar">Find Section</a>:</span></p>
 
         <div className="pe-connect">
-          <a href="/connect" className="pe-dig-title"><b>Connect</b></a>
+          <a href="/connect" className="pe-dig-title pe-connect-head"><img src="/icons/cesar/connect-globe.png" alt="" width="24" height="24" /><b>Connect</b></a>
           <div className="pe-crow"><span className="pe-clabel"><i>Individuals, Businesses</i></span></div>
           <div className="pe-crow"><span className="pe-clabel"><i>Organizations, Groups</i></span><span><i>Assign your Membership Status</i></span></div>
           <div className="pe-crow"><span className="pe-clabel"><i>Individuals</i></span><span><i>Political Candidates</i></span></div>
