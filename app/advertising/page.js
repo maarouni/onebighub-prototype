@@ -17,6 +17,13 @@ const FILTER_COLUMNS = [
   [["Memberships", "/listings?type=Membership", "idxMembership"], ["Notifications", "/notifications", "idxBell"], ["Pay-It-Forward", "/listings?type=Pay-It-Forward", "idxHeart"], ["Subscriptions", "/listings?type=Subscription", "idxSubscription"], ["Surveys", "/listings?type=Survey", "idxSurvey"]],
 ];
 
+// Colored filter icons, cropped from Cesar's Figma (My Marketplace).
+const FILTER_IMG = {
+  calendar: "calendar", idxBriefcase: "employment", idxProduct: "products", idxService: "services",
+  idxClassified: "classifieds", discount: "deals", comments: "forums", dinner: "hospitality", idxDeal: "investments",
+  idxMembership: "memberships", idxBell: "notifications", idxHeart: "pay-it-forward", idxSubscription: "subscriptions", idxSurvey: "surveys",
+};
+
 export default function Achieve() {
   const [taxOpen, setTaxOpen] = useState(false);
   return (
@@ -97,8 +104,8 @@ export default function Achieve() {
               {col.map(([label, href, icon]) => (
                 <label key={label} className="pe-chip">
                   <input type="radio" name="pe-digest" value={label} defaultChecked={label.startsWith("Calendar")} aria-label={label} />
-                  {icon === "calendar" ? <img src="/icons/calendar.png" alt="" width="18" height="18" /> : <Glyph name={icon} size={18} />}
-                  <a href={href}>{label}</a>
+                  <img src={`/icons/cesar/filter-${FILTER_IMG[icon]}.png`} alt="" width="30" height="30" className="pe-filter-ico" />
+                  <a href={href}>{label.startsWith("Calendar") ? <>Calendar <i className="pe-default">Default</i></> : label}</a>
                 </label>
               ))}
             </div>
