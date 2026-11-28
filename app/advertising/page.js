@@ -65,26 +65,87 @@ export default function Achieve() {
         </div>
       </section>
 
-      <section className="ad-box pe-box">
-        <h2><img src="/icons/cesar/taxbulb.png" alt="" width="34" height="34" /> Do You Enjoy Paying Taxes?</h2>
-        <p><b className="cw-red"><i>KEEP MORE of your Hard-Earned $$$ !</i></b> <b>Tax Benefits of Creating Your Business</b></p>
-        <ul>
-          <li><b>Check your paystub !</b> Business owners and employees are taxed differently. Ask a CPA how the rules apply to you.</li>
-        </ul>
-        <p><b>Quick and Simple !</b></p>
-        <ol>
-          <li><b>Sign Up</b> — Your profile is <b>YOUR NEW BUSINESS</b></li>
-          <li><b>Pay Fewer Taxes</b> — Track your expenses; many are tax deductions</li>
+      <section className="ad-box pe-box pe-tax">
+        <h2><img src="/icons/cesar/taxbulb.png" alt="" width="34" height="34" className="pe-tax-ico" /> Do You Enjoy Paying Taxes ?</h2>
+        <p className="pe-tax-keep"><b className="cw-red"><i>KEEP MORE of your Hard-Earned $$$ !</i></b> <b>Tax Benefits of Creating Your Business</b></p>
+        <ul className="pe-tax-list">
           <li>
-            <button type="button" className="pe-more" aria-expanded={taxOpen} onClick={() => setTaxOpen((v) => !v)}>
-              <b>Learn more</b> {taxOpen ? "▲" : "▼"}
-            </button>
+            <b><i>Check your paystub !</i></b> US Tax System Favors the Entrepreneur &bull; <b className="cw-red">NOT</b> the Employee
+            <br />A typical employee pays about <b>30% - 40%</b> of their gross income in taxes
+            <br />In California, add another <b>9.5 %</b> in sales tax <b>= YOU PAY about 50 % in taxes !</b>
           </li>
-        </ol>
-        {taxOpen && (
-          <p><i>Confirm which expenses apply to your situation with a CPA or tax professional before you file.</i></p>
-        )}
+          <li>
+            <b className="cw-red"><i>Quick and Simple !</i></b>
+            <ol className="pe-steps">
+              <li><b>Sign Up</b><span>Your profile is <b>YOUR NEW BUSINESS</b></span></li>
+              <li><b>Pay Fewer Taxes</b><span>Track your <b>expenses</b> <i>many are tax deductions !</i></span></li>
+              <li>
+                <button type="button" className="pe-more" aria-expanded={taxOpen} onClick={() => setTaxOpen((v) => !v)}>
+                  <b>Learn more</b> <svg className="pe-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d={taxOpen ? "M8 14l4-4 4 4" : "M8 10l4 4 4-4"} /></svg>
+                </button>
+              </li>
+            </ol>
+          </li>
+        </ul>
       </section>
+
+      {taxOpen && (
+        <section className="ad-box pe-box pe-tax-doc">
+          <button type="button" className="pe-doc-close" aria-expanded="true" aria-label="Hide details" onClick={() => setTaxOpen(false)}>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="M8 14l4-4 4 4" /></svg>
+          </button>
+          <h2>Do You Enjoy Paying Taxes?</h2>
+          <h3>Tax Benefits of Creating Your Business</h3>
+          <p className="pe-doc-contact"><mark>I appreciate and welcome your feedback</mark> Cesar Plata, 408 239-9006 cell, <a href="mailto:cplata@onebigHUB.com">cplata@onebigHUB.com</a> <small>Rev. 261127</small></p>
+
+          <h4>US Tax System Favors the Entrepreneur, <i>NOT</i> the Employee</h4>
+          <p>We often hear stories about wealthy people who pay fewer or no taxes than the average income earner.</p>
+          <p>There are many tax loopholes and write-offs most of us are not aware of.</p>
+          <p><i>Did you know</i> a typical employee pays about <b>30%-40% of their gross income for taxes?</b> <b>Check your paystub!</b></p>
+          <p><i>Did you know</i> your income from the first 76 days of the year (approximately <b>March 16</b>) will be used to pay your taxes?</p>
+
+          <h4>Being an entrepreneur is <i>NOT</i> for everyone</h4>
+          <p>Are you an innovator, risk-taker, and/or freedom-lover <b>OR</b> Are you like many people who need or prefer to have a regulated, comfortable (often boring) lifestyle, AND be told what to do, without taking risks?</p>
+          <p className="pe-quote">&ldquo; The entrepreneur is commonly seen as an innovator, a source of new ideas, goods, services, and/or business procedures. Entrepreneurs play a key role in any economy. In the United States, tax policy neither officially defines nor makes special rules for entrepreneurs. Certain types of entrepreneurial activities carry <b>tax benefits</b>, such as <b>subsidies or write-offs</b>, but these do not uniformly apply to all entrepreneurs in the economy. An entrepreneur only pays taxes in accordance with his business activity. &rdquo; - <i>Google</i></p>
+          <p>Unfortunately, our educational system does not usually teach best practices to manage our finances or create wealth.</p>
+          <p>After college, I learned so much about running a business by attending workshops and speaking with entrepreneurs.</p>
+          <p>I am simply Paying-It-Forward. Please share this with others.</p>
+
+          <h4>Do the Math</h4>
+          <p>For <i>mathematical convenience,</i> assume you earn <b>$100,000</b> in gross wages per year at your job.</p>
+          <p>You will pay (and never see) about <b>$35,000</b> in taxes. You will keep only about <b>$65,000</b>. <b><i>Not fun!</i></b></p>
+          <p>A typical business owner has tax-deductible expenses (see list below).</p>
+          <p>Now, assume you run a side business with <b>$ 22K</b> in annual tax-deductible expenses:</p>
+
+          <div className="pe-tax-wrap"><table className="pe-tax-table">
+            <tbody>
+              <tr><td>Employee pays taxes based on $ 100K:</td><td>$ 100K</td><td>&bull; 35%</td><td><b>= $ 35,000</b></td></tr>
+              <tr><td>Employee / Business owner pays taxes based on $ 78K:</td><td>$ 100K - <b>$ 22K</b> = <b>$ 78K</b></td><td>&bull; 35%</td><td><b>= $ 27,300</b></td></tr>
+              <tr><td>Business owner pays $ 7700 <b>fewer taxes</b> than the employee:</td><td>$ 35,000 - $ 27,300</td><td></td><td><b>= $ 7700</b></td></tr>
+              <tr><td colSpan={4}>Tax deductions might place the business owner in a lower tax bracket (pay less than the typical 35% in taxes!)</td></tr>
+            </tbody>
+          </table></div>
+
+          <div className="pe-tax-wrap"><table className="pe-tax-table">
+            <tbody>
+              <tr><td colSpan={2}><b>Please seek professional advice</b> from a finance or tax professional (CPA) to confirm these <b>tax-deductible items:</b></td></tr>
+              <tr><td>
+                <div>Wages - Taxes Paid</div><div>Gifts (up to $25 / person / year)</div><div>Utilities (subject to 30% use of home for business)</div><div>Meals &amp; Entertainment - Presentations (100% deductible)</div><div>Meals &amp; Entertainment - with a potential client and &lsquo;mention&rsquo; your business (50% deductible)</div><div>Travel - Parking, Toll, Air, Hotel (100% deductible)</div><div>Taxes &amp; Licenses (30% use of home for a business)</div><div>Supplies (100% deductible)</div><div>Office Expenses &ndash; Donations</div>
+              </td><td>
+                <div>Phone Expenses</div><div>Office Expenses</div><div>Legal &amp; Professional Expenses</div><div>Interest - Bank / Credit Card monthly service charges</div><div>Insurance - Home, Medical, Dental</div><div>Advertising - Copies, Conference Fees (100% deductible)</div><div>Auto - Insurance, Registration (100% deductible)</div><div>Auto - Repairs (100% deductible)</div><div>Auto - Carwash, Gas</div><div>Auto - Mileage: $0.725/mi (preferable to gas receipts)</div>
+              </td></tr>
+            </tbody>
+          </table></div>
+
+          <h4 className="pe-blue">When does a business become a hobby?</h4>
+          <p>Usually, you will not be considered a hobby if you make a profit for <b>3 out of the first 5 years</b> in business.</p>
+          <p>The amount you earn can be small. If you can show the IRS you made a couple of dollars off your startup, you should be OK.</p>
+
+          <h4>Benefits</h4>
+          <p>Contrary to popular beliefs, <b>running a business is not glamorous</b>. Building any business can be very challenging. It may even take several years before you generate a profit, but in the long-run, it can be very beneficial, and it will make you feel a sense of accomplishment, ownership, and freedom.</p>
+          <p><i>Food for thought!</i> It feels so much more empowering working for oneself than being an employee <b>but it has not always been fun or profitable.</b> As an entrepreneur, I have made many sacrifices and taken many career, financial, personal, and time risks. Although I often work very long hours, I am my own boss and I have <b>more freedom:</b> I wake up when I wake up, I set my own working hours, I don&rsquo;t watch the clock, I run errands when I want to, I don&rsquo;t have to deal with bureaucratic or rude co-workers, and I don&rsquo;t need to ask or beg superiors for time off !</p>
+        </section>
+      )}
 
       <section className="ad-box pe-box">
         <h2><img src="/icons/cesar/megaphone.png" alt="" width="44" height="44" className="pe-mega" /> My Marketplace</h2>
