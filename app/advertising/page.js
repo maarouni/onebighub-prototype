@@ -25,7 +25,7 @@ const FILTER_IMG = {
 };
 
 export default function Achieve() {
-  const [taxOpen, setTaxOpen] = useState(false);
+  const [taxOpen, setTaxOpen] = useState(true);
   return (
     <AdPage title={<>Achieve&nbsp;&nbsp;<i className="pb-sub">Marketing System</i></>}>
       <section className="ad-box pe-box">
