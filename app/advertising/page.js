@@ -38,7 +38,7 @@ export default function Achieve() {
             <b># views</b> or <b># clicks</b>, and <b># weeks</b></span>
           </div>
         </div>
-        <p className="pe-note"><span className="cw-red">*</span> <i>This is <b>NOT</b> the typical, pay-and-pray shotgun, ineffective, push-marketing approaches</i></p>
+        <p className="pe-note" style={{ marginLeft: 54, fontStyle: "normal" }}>&nbsp;<span className="cw-red">*</span>&nbsp; This is <b>NOT</b> the typical, pay-and-pray shotgun, ineffective, push-marketing approaches</p>
       </section>
 
       <section className="ad-box pe-box">
