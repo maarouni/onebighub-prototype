@@ -66,7 +66,7 @@ export default function Achieve() {
       </section>
 
       <section className="ad-box pe-box pe-tax">
-        <h2><img src="/icons/cesar/taxbulb.png" alt="" width="34" height="34" className="pe-tax-ico" /> Do You Enjoy Paying Taxes ?</h2>
+        <h2><img src="/icons/cesar/taxbulb.png" alt="" width="34" height="59" className="pe-tax-ico" /> Do You Enjoy Paying Taxes ?</h2>
         <p className="pe-tax-keep"><b className="cw-red"><i>KEEP MORE of your Hard-Earned $$$ !</i></b> <b>Tax Benefits of Creating Your Business</b></p>
         <ul className="pe-tax-list">
           <li>
