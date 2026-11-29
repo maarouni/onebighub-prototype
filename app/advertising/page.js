@@ -50,7 +50,7 @@ export default function Achieve() {
 
       <section className="ad-box pe-box">
         <h2><img src="/icons/cesar/network.png" alt="" width="34" height="34" /> Earn Money for Introductions</h2>
-        <p><b className="cw-red"><i>Get Paid</i></b> <i>for 3-Way Introductions that convert to business and/or a beneficial connection</i></p>
+        <p><b className="cw-red"><i>Get Paid</i></b> <i>for <a href="/referrals">3-Way Introductions</a> that convert to business and/or a beneficial connection</i></p>
       </section>
 
       <section className="ad-box pe-box">
