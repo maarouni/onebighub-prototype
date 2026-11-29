@@ -67,17 +67,17 @@ export default function Achieve() {
 
       <section className="ad-box pe-box pe-tax">
         <h2><img src="/icons/cesar/taxbulb.png" alt="" width="34" height="59" className="pe-tax-ico" /> Do You Enjoy Paying Taxes ?</h2>
-        <p className="pe-tax-keep"><b className="cw-red"><i>KEEP MORE of your Hard-Earned $$$ !</i></b> <b>Tax Benefits of Creating Your Business</b></p>
+        <p className="pe-tax-keep"><b className="cw-red"><i>KEEP MORE of your Hard-Earned $$$ !&nbsp;</i></b> <b>Tax Benefits of Creating Your Business</b></p>
         <ul className="pe-tax-list">
           <li>
-            <b><i>Check your paystub !</i></b> US Tax System Favors the Entrepreneur &bull; <b className="cw-red">NOT</b> the Employee
+            <b><i>Check your paystub !&nbsp;</i></b> US Tax System Favors the Entrepreneur &bull; <b className="cw-red">NOT</b> the Employee
             <br />A typical employee pays about <b>30% - 40%</b> of their gross income in taxes
             <br />In California, add another <b>9.5 %</b> in sales tax <b>= YOU PAY about 50 % in taxes !</b>
           </li>
           <li>
             <b className="cw-red"><i>Quick and Simple !</i></b>
             <ol className="pe-steps">
-              <li><b>Sign Up</b><span>Your profile is <b>YOUR NEW BUSINESS</b></span></li>
+              <li><b style={{ color: "var(--cg-blue)" }}>Sign Up</b><span>Your profile is <b>YOUR NEW BUSINESS</b></span></li>
               <li><b>Pay Fewer Taxes</b><span>Track your <b>expenses</b> <i>many are tax deductions !</i></span></li>
               <li>
                 <button type="button" className="pe-more" aria-expanded={taxOpen} onClick={() => setTaxOpen((v) => !v)}>
