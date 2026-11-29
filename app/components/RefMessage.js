@@ -93,6 +93,22 @@ export default function MessageStep({ kind }) {
       <div className="em-center"><button type="button" className="cw-submit" onClick={send} disabled={!current || (reminder && !intro)}>Submit</button></div>
       {flash && <div className="fp-flash fp-flash-block">{flash}</div>}
       <Parties r={people} />
+      {/* Figma: "OR" option to add a new participant (not yet in the system) */}
+      <p className="cw-red" style={{ textAlign: "center", fontWeight: 700, margin: "10px 0" }}>------------------------- OR -------------------------</p>
+      <div className="cw-box" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
+        <div>
+          <b className="cw-red">Name, Title</b><br />
+          <b className="cw-red">Business / Organization / Group</b><br />
+          <span className="cw-red">(xxx) xxx-xxxx</span><br />
+          <span className="cw-blue">Email</span><br />
+          City, State
+        </div>
+        <div>
+          <b className="cw-red">Elevator Pitch Title</b><br />
+          <span className="cw-red">Text</span>
+        </div>
+      </div>
+      <div className="cw-box"><b>My Relationship</b> <i>None</i> <span className="cw-muted">Referral Brief Description If applicable</span></div>
       {current && <p className="proto-note">Prototype: Submit opens your email (or text) app. Automatic reminders need the database and a mail service.</p>}
     </ReferralShell>
   );
