@@ -77,7 +77,7 @@ export default function Achieve() {
           <li>
             <b className="cw-red"><i>Quick and Simple !</i></b>
             <ol className="pe-steps">
-              <li><b style={{ color: "var(--cg-blue)" }}>Sign Up</b><span>Your profile is <b>YOUR NEW BUSINESS</b></span></li>
+              <li><b style={{ color: "var(--cg-blue)" }}>Sign Up</b><span>Your profile is <b>YOUR NOW BUSINESS</b></span></li>
               <li><b>Pay Fewer Taxes</b><span>Track your <b>expenses</b> <i>many are tax deductions !</i></span></li>
               <li>
                 <button type="button" className="pe-more" aria-expanded={taxOpen} onClick={() => setTaxOpen((v) => !v)}>
