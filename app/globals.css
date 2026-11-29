@@ -3968,7 +3968,7 @@ body:has(.ref-page) { background: #cfcfcf !important; }
 .pm-item { display: flex; align-items: center; gap: 6px; color: var(--cg-blue); text-decoration: none; font-size: 18px; padding: 1px 0; }
 .pm-item:hover span:last-child { text-decoration: underline; }
 .pm-item.on { color: var(--cg-red); font-weight: 700; }
-.pm-o { width: 10px; font-size: 10px; text-align: center; }
+.pm-o { width: 12px; font-size: 12px; text-align: center; }
 /* Listing Type box */
 .lt-opt { display: flex !important; align-items: center; gap: 5px; text-decoration: none; color: var(--cg-blue); }
 .lt-opt input { pointer-events: none; }

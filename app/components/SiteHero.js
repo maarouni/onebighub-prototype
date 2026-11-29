@@ -95,7 +95,7 @@ const PROMO_MENU = [
     { key: "calculate", label: "Calculate Advertising Cost", href: "/advertising/calculate", icon: "/icons/cesar/calculator.png" },
   ],
   [
-    { key: "rates", label: <><span className="pm-ink">Rates</span> <i className="pm-ink">Win-Win Opportunities</i></>, href: "/advertising/rates", icon: "dollarCircle" },
+    { key: "rates", label: <><span className="pm-ink" style={{ color: "var(--cg-blue)" }}>Rates</span> <i className="pm-ink">Win-Win Opportunities</i></>, href: "/advertising/rates", icon: "dollarCircle" },
     { key: "events", label: <><span>Participate in</span> <span className="pm-ink">onebig<span className="cw-red">HUB</span> Events</span></>, href: "/advertising/participation", icon: "idxSparkle" },
     { key: "private", label: "Your Private-Labeled Main Header", href: "/advertising/private-label", icon: "editMode" },
   ],
