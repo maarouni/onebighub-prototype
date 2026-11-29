@@ -10,6 +10,7 @@ import { FOLLOW_UP, MY_RELATIONSHIP, addToNetwork } from "../lib/connect";
 import NetworkSection from "./NetworkSection";
 import { MessageSection, NextSection } from "./MessageSections";
 import SignUpSection from "./SignUpSection";
+import { SANTA } from "./NetworkSection";
 
 // Connect with Me ! — Cesar's Figma (Nov 25 email, /UserName/ConnectWithMe):
 // 1 SCAN My QR Code · 2 Assign My Relationship & Notes (private) · 3 Sign Up / Log In
@@ -96,7 +97,7 @@ export default function ConnectSteps13() {
         <div className="cw-qr cw-qr-solo">{loggedIn && qr ? <img src={qr} alt="My Connect with Me QR code" width="200" height="200" />
           : loggedIn ? <div className="cw-qr-wait" />
           : <div className="cw-qr-placeholder" aria-label="Your Custom QR Code Here">Your Custom QR Code Here</div>}</div>
-        <CardAndPitch p={me} placeholder />
+        <CardAndPitch p={me?.name ? me : SANTA} placeholder={!!me?.name} />
         <div className="cw-box cw-actions">
             <span className="cw-action-hint"><i>Select one at a time</i></span>
             {[["exchange", "Exchange Contact Info", true], ["scan", "SCAN Other's QR Code"], ["follow", "Connect and Follow"], ["copy", "Copy Link"]].map(([id, label, def]) => (

@@ -14,7 +14,7 @@ import { getNetwork, SAMPLE_NETWORK, FOLLOW_UP, relsOf } from "../lib/connect";
 // After Sign Up / Log In they see their own mini-card and network.
 const REL_OPTS = [["referrals", "Referrals"], ["connection", "Connections"], ["colleague", "Colleagues"], ["friend", "Friends"], ["family", "Family"]];
 const LEVEL_OPTS = [["intro", <>My Introductions <i>Level 1</i></>], ["1", <>My Connect <i>Level 1</i></>], ["2", <>My Connect <i>Level 2</i></>], ["3", <>My Connect <i>Level 3</i></>]];
-export const SANTA = { name: "Santa Claus", title: "PhD, Big Kahuna", business: "SantasWorkshop.com", phone: "1 800 NAUGHTY", email: "Santa@SantasWorkshop.com", city: "Xmasville, North Pole, Earth", pitchTitle: "Elevator Pitch", pitch: "A brief, persuasive summary of yourself that takes about 30 to 60 seconds to deliver - roughly the length of a short elevator ride" };
+export const SANTA = { name: "Santa Claus", title: "PhD, Big Kahuna", business: "SantasWorkshop.com", phone: "1 800 NAUGHTY", email: "Santa@SantasWorkshop.com", city: "Xmasville, North Pole, Earth", pitchTitle: "Elevator Pitch", pitch: "A brief, persuasive summary of yourself that takes about 30 to 60 seconds to deliver - roughly the length of a short elevator ride", picture: "/icons/cesar/santa.png" };
 
 export default function NetworkSection({ step = 3 }) {
   const [me, setMe] = useState(null);

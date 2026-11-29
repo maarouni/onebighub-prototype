@@ -4790,3 +4790,7 @@ section.pe-box:not(:first-of-type) > :not(h2) { margin-left: 58px !important; }
 section.pe-box.pe-tax-doc > * { margin-left: 0 !important; }
 section.pe-box.pe-tax-doc > .pe-doc-close { position: absolute; }
 section.pe-box.pe-tax-doc:not(:first-of-type) > :not(h2) { margin-left: 0 !important; }
+.cw-sig-opt { display: block; border-radius: 12px; padding: 6px; margin: 6px 0; cursor: pointer; }
+.cw-sig-opt input { margin-right: 8px; }
+.cw-sig-on { background: #fff6b0; }
+.cw-sig-or { text-align: center; font-weight: 700; margin: 4px 0; }

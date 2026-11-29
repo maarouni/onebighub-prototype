@@ -1,10 +1,13 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { SectionBar, CardAndPitch, PersonCard } from "../components/ConnectKit";
 import { PagerRow } from "../components/PromoKit";
 import { getProfile } from "../lib/profile";
 import { getNetwork, SAMPLE_NETWORK, saveMessage, MESSAGE_TEMPLATES, fillTemplate } from "../lib/connect";
+
+// Figma sample signature (Cesar, Nov 27): Gerhardt Grinch, selected by default.
+export const GRINCH = { name: "Gerhardt Grinch", title: "Dean of Philanthropy", business: "WhovilleUniversity.edu", phone: "976 GOT-TOYS", email: "Grinch@WhovilleUniv.edu", city: "Whoville, North Pole, Earth", picture: "/icons/cesar/grinch.png", pitchTitle: "Elevator Pitch", pitch: "A brief, persuasive summary of yourself that takes about 30 to 60 seconds to deliver - roughly the length of a short elevator ride" };
 
 // Connect with Me ! — Steps 5 (Send a Message) and 6 (Next Steps), per Cesar's
 // Figma (Nov 25 email). Rendered on /connect-with-me after Step 4 View My Network.
@@ -20,6 +23,7 @@ export function MessageSection({ step = 5 }) {
   const [idx, setIdx] = useState(0);
   const [tpl, setTpl] = useState("a");
   const [send, setSend] = useState("both");
+  const [sig, setSig] = useState("grinch");
   const [text, setText] = useState("");
   const [flash, setFlash] = useState("");
   const [stamp, setStamp] = useState("");
@@ -42,8 +46,9 @@ export function MessageSection({ step = 5 }) {
     if (!to) return say("Search and pick someone first.");
     if (!text.trim()) return say("Write a message, or pick template B, C or D.");
     saveMessage({ to: { name: to.name, title: to.title, phone: to.phone, email: to.email }, text, via: send });
-    const sig = `\n\n${[me?.name, me?.title, me?.business, me?.phone, me?.email].filter(Boolean).join(" · ")}`;
-    if (send !== "text" && to.email) window.open(`mailto:${to.email}?subject=${encodeURIComponent("Let's network together")}&body=${encodeURIComponent(text + sig)}`, "_blank");
+    const who = sig === "grinch" ? GRINCH : me;
+    const sigLine = `\n\n${[who?.name, who?.title, who?.business, who?.phone, who?.email].filter(Boolean).join(" · ")}`;
+    if (send !== "text" && to.email) window.open(`mailto:${to.email}?subject=${encodeURIComponent("Let's network together")}&body=${encodeURIComponent(text + sigLine)}`, "_blank");
     if (send !== "email" && to.phone) window.open(`sms:${to.phone}?&body=${encodeURIComponent(text)}`, "_blank");
     say(`Saved to My Messages (Dashboards)${to.sample ? " — sample contact, nothing was sent" : ""}.`);
   }
@@ -69,7 +74,18 @@ export function MessageSection({ step = 5 }) {
           <span><b>Message</b> <span className="cw-red">{stamp || "MM/DD/YY xx:xx pm"}</span></span>
           <textarea rows={6} value={text} onChange={(e) => setText(e.target.value)} placeholder="Write your message, or pick a template above." />
         </label>
-        <CardAndPitch p={me} placeholder />
+        <div className="cw-box cw-sig">
+          <span><b>My Signature</b> <i>Select one</i></span>
+          {[["grinch", GRINCH], ["me", me || { name: "", title: "", business: "", phone: "", email: "", city: "" }]].map(([id, p], k) => (
+            <React.Fragment key={id}>
+              {k === 1 && <div className="cw-sig-or">OR</div>}
+              <label className={`cw-sig-opt${sig === id ? " cw-sig-on" : ""}`}>
+                <input type="radio" name="cw-sig" checked={sig === id} onChange={() => setSig(id)} />
+                <CardAndPitch p={p} placeholder={id === "me"} />
+              </label>
+            </React.Fragment>
+          ))}
+        </div>
         <div className="cw-box">
           <span><b>Send Message as</b> <i>Select one</i></span>
           {SEND_AS.map(([id, l, def]) => (
