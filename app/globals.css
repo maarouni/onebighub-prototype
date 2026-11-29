@@ -3961,7 +3961,7 @@ body:has(.ref-page) { background: #cfcfcf !important; }
 .hsub-line + * , .site-hero + .page, .site-hero + .tpl-spacer + .page { margin-top: 4px !important; }
 .tpl-spacer { height: 10px; }
 /* Promote & Earn header menu */
-.pm-intro { font-size: 14px; line-height: 1.45; padding: 6px 12px; text-align: left; }
+.pm-intro { font-size: 16px; line-height: 1.45; padding: 6px 12px; text-align: left; }
 .pm-menu { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 6px 0 4px; }
 .pm-col { background: #fff; border: 1px solid var(--cg-box-line); border-radius: 12px; padding: 6px 12px; display: flex; flex-direction: column; gap: 2px; }
 .pm-hint { font-size: 14px; color: #444; }
