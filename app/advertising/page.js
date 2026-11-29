@@ -149,7 +149,7 @@ export default function Achieve() {
 
       <section className="ad-box pe-box">
         <h2><img src="/icons/cesar/megaphone.png" alt="" width="44" height="44" className="pe-mega" /> My Marketplace</h2>
-        <p className="pe-bul"><img src="/icons/cesar/digest-target.png" alt="" width="24" height="24" className="pe-ico-fig" /><span><b>My Digests</b> <i>(Private)</i><br />Select filters to <b>curate</b> <i>(organize, submit, view)</i> your custom tables of <b className="cw-red">No-Cost</b> and <b>Premier</b> listings in the <a href="/calendar">Find Section</a>:</span></p>
+        <p className="pe-bul"><img src="/icons/cesar/digest-target.png" alt="" width="24" height="24" className="pe-ico-fig" /><span><b>My Digests</b> <i>(Private)</i><br />Select filters to <b>curate</b> <i>(organize, submit, view)</i> your custom tables of <b className="cw-red">No-Cost</b> and <b>Premier</b> listings:</span></p>
 
         <div className="pe-connect">
           <a href="/connect" className="pe-dig-title pe-connect-head"><img src="/icons/cesar/connect-globe.png" alt="" width="24" height="24" /><b>Connect</b></a>
