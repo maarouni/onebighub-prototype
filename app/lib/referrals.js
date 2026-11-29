@@ -91,9 +91,8 @@ export const avgServices = (s) => avg(s, ["A", "B", "C", "D", "E", "F", "G", "H"
 
 export const INTRO_TEMPLATE = (r) =>
   `Got Business? I would like to introduce you to each other.\n\n` +
-  `${r.b?.name || "B"}${r.b?.business ? ` (${r.b.business})` : ""} — meet ${r.c?.name || "C"}${r.c?.business ? ` (${r.c.business})` : ""}.\n\n` +
   `I believe you could possibly collaborate and/or do business together.\n` +
-  `I am using the onebigHUB.com 3-Way Introductions feature to automatically track our messages and referral status.\n` +
+  `I am using the onebigHUB.com 3-Way Introductions Feature to automatically track our messages and referral status.\n` +
   `Please click on the link below to view the online profiles, evaluations, and other details of this potential connection.\n\n` +
   `${typeof window !== "undefined" ? window.location.origin : "https://onebigHUB.vercel.app"}/referrals/status?id=${encodeURIComponent(r.id)}\n\n` +
   `Please contact me if you have any questions.\nThank you for your consideration,\n` +
