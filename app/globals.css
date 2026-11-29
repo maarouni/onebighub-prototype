@@ -4401,7 +4401,7 @@ body:has(.cw-page) .page-bar h1 { color: var(--ink); }
 .cw-page { max-width: none !important; width: 100%; }
 .cw-qr-solo { display: flex; justify-content: center; margin: 0 auto 10px; }
 .cw-sec-gray .cw-box { background: #f2f2f2 !important; border-color: #9a9a9a !important; }
-.cw-sec-gray .cw-s2 { display: flex !important; flex-direction: column; gap: 10px; }
+.cw-sec-gray .cw-s2 { display: grid !important; grid-template-columns: 1fr 1fr; gap: 10px; align-items: start; }
 .cw-sec-gray .cw-s2-left, .cw-sec-gray .cw-s2-right { display: flex; flex-direction: column; gap: 10px; width: 100%; }
 .cw-page .cw-actions { margin-top: 10px; }
 /* Find (Rev 261120): One Big Table | My Custom Digest | EDIT My Listings row */
@@ -4412,7 +4412,7 @@ body:has(.cw-page) .page-bar h1 { color: var(--ink); }
 /* Cesar (10:08 AM): extra space between the tagline box and the FIND card on HOME */
 .home-cards { margin-top: 22px !important; }
 /* Nov 20 (Masoud, match Figma): Step 1 stacks QR → mini-card → elevator pitch → Action, one column */
-.cw-sec-stack .cw-two { display: flex !important; flex-direction: column; gap: 10px; }
+.cw-sec-stack .cw-two { display: grid !important; grid-template-columns: 1fr 1fr; gap: 10px; }
 .cw-sec-stack .cw-two > * { width: 100%; box-sizing: border-box; }
 /* Nov 20 (Masoud): filter / input boxes always have the gray background */
 .fp-box, .cw-box:has(input, textarea, select), .cw-section .cw-box:has(.fp-option),
@@ -4794,3 +4794,10 @@ section.pe-box.pe-tax-doc:not(:first-of-type) > :not(h2) { margin-left: 0 !impor
 .cw-sig-opt input { margin-right: 8px; }
 .cw-sig-on { background: #fff6b0; }
 .cw-sig-or { text-align: center; font-weight: 700; margin: 4px 0; }
+
+/* Achieve: Win-Win-Win one size smaller than Profit-Sharing (30px heading); Manage Your Dashboards blue, regular weight */
+section.pe-box > h2 > .pe-h2-sub { font-size: 0.8em; }
+section.pe-box p a.pe-dash-link { color: #1f5fbf; font-weight: 400; text-decoration: underline; }
+
+/* Figma: step 1 QR box and action list sit side by side; step 2 is two columns (stacks on phones) */
+@media (max-width: 760px) { .cw-sec-gray .cw-s2, .cw-sec-stack .cw-two { grid-template-columns: 1fr !important; } }

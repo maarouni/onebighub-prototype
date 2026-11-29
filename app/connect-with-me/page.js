@@ -94,19 +94,21 @@ export default function ConnectSteps13() {
   return (
     <ConnectPage>
       <SectionBar n={1} icon="qr" title="SCAN My QR Code" hint="Created Automatically" className="cw-sec-stack">
-        <div className="cw-qr cw-qr-solo">{loggedIn && qr ? <img src={qr} alt="My Connect with Me QR code" width="200" height="200" />
-          : loggedIn ? <div className="cw-qr-wait" />
-          : <div className="cw-qr-placeholder" aria-label="Your Custom QR Code Here">Your Custom QR Code Here</div>}</div>
         <CardAndPitch p={me?.name ? me : SANTA} placeholder={!!me?.name} />
-        <div className="cw-box cw-actions">
-            <span className="cw-action-hint"><i>Select one at a time</i></span>
-            {[["exchange", "Exchange Contact Info", true], ["scan", "SCAN Other's QR Code"], ["follow", "Connect and Follow"], ["copy", "Copy Link"]].map(([id, label, def]) => (
-              <label key={id} className="fp-option ct-opt">
-                <input type="radio" name="cw-action" checked={action === id} onChange={() => pickAction(id)} />
-                <span className={`fp-label${id === "exchange" ? " cw-exchange-label" : ""}`}>{label}{def && <i> Default</i>}</span>
-              </label>
-            ))}
-          </div>
+        <div className="cw-qr-row">
+          <div className="cw-qr cw-qr-solo">{loggedIn && qr ? <img src={qr} alt="My Connect with Me QR code" width="200" height="200" />
+            : loggedIn ? <div className="cw-qr-wait" />
+            : <div className="cw-qr-placeholder" aria-label="Your Custom QR Code Here">Your Custom QR Code Here</div>}</div>
+          <div className="cw-box cw-actions">
+              <span className="cw-action-hint"><i>Select one at a time</i></span>
+              {[["exchange", "Exchange Contact Info", true], ["scan", "SCAN Other's QR Code"], ["follow", "Connect and Follow"], ["copy", "Copy Link"]].map(([id, label, def]) => (
+                <label key={id} className="fp-option ct-opt">
+                  <input type="radio" name="cw-action" checked={action === id} onChange={() => pickAction(id)} />
+                  <span className={`fp-label${id === "exchange" ? " cw-exchange-label" : ""}`}>{label}{def && <i> Default</i>}</span>
+                </label>
+              ))}
+            </div>
+        </div>
         {flash && <div className="fp-flash fp-flash-block">{flash}</div>}
       </SectionBar>
 
