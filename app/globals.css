@@ -3965,7 +3965,7 @@ body:has(.ref-page) { background: #cfcfcf !important; }
 .pm-menu { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 6px 0 4px; }
 .pm-col { background: #fff; border: 1px solid var(--cg-box-line); border-radius: 12px; padding: 6px 12px; display: flex; flex-direction: column; gap: 2px; }
 .pm-hint { font-size: 14px; color: #444; }
-.pm-item { display: flex; align-items: center; gap: 6px; color: var(--cg-blue); text-decoration: none; font-size: 15.5px; padding: 1px 0; }
+.pm-item { display: flex; align-items: center; gap: 6px; color: var(--cg-blue); text-decoration: none; font-size: 18px; padding: 1px 0; }
 .pm-item:hover span:last-child { text-decoration: underline; }
 .pm-item.on { color: var(--cg-red); font-weight: 700; }
 .pm-o { width: 10px; font-size: 10px; text-align: center; }
