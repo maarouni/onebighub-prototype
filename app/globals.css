@@ -4809,3 +4809,8 @@ section.pe-box .pe-crow .pe-clabel { width: 345px; flex: 0 0 345px; }
 @media (max-width: 600px) { section.pe-box .pe-connect { padding-left: 0; } }
 /* Connect heading: icon sits under the My Digests icon, text under its text */
 section.pe-box .pe-connect-head { margin-left: -46px; }
+
+/* Achieve: SAVE line starts under the "P" of the heading; this box is 14px; Manage Your Dashboards dark blue, no underline */
+section.pe-box .pe-perf { margin-left: 58px !important; font-size: 14px; }
+@media (max-width: 600px) { section.pe-box .pe-perf { font-size: 14px; } }
+section.pe-box p a.pe-dash-link { color: #14286e !important; text-decoration: none; }

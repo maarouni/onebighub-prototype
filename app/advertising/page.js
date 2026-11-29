@@ -43,7 +43,7 @@ export default function Achieve() {
 
       <section className="ad-box pe-box">
         <h2><Glyph name="login" size={34} /> <span>Introduce Others to onebig<span className="cw-red" style={{ display: "inline" }}>HUB</span></span></h2>
-        <p className="pe-intro-line"><b className="cw-red"><i>No-Cost and Easy !</i></b> <b>With your QR Code and Custom Marketing Collateral</b></p>
+        <p className="pe-intro-line"><b className="cw-red"><i>No-Cost and Easy !&nbsp;</i></b> <b>With your QR Code and Custom Marketing Collateral</b></p>
         <p className="pe-intro-plain"><Glyph name="login" size={16} /> <a href="/registration/signup"><b>Sign Up Today</b></a> Create your profile(s), submit and edit your listings</p>
         <p className="pe-intro-plain"><Glyph name="dashboards" size={16} /> <a href="https://onebighub.vercel.app/dashboards" className="pe-dash-link">Manage Your Dashboards</a></p>
       </section>
