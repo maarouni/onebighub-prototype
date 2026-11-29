@@ -4814,3 +4814,6 @@ section.pe-box .pe-connect-head { margin-left: -46px; }
 section.pe-box .pe-perf { margin-left: 58px !important; font-size: 18px; }
 @media (max-width: 600px) { section.pe-box .pe-perf { font-size: 16px; } }
 section.pe-box p a.pe-dash-link { color: var(--cg-blue) !important; text-decoration: none; }
+
+/* Tax icon is 64x111 artwork: keep its real proportions (the generic h2 icon rule forces 44x44) */
+section.pe-box > h2 > img.pe-tax-ico { width: 34px !important; height: 59px !important; flex: 0 0 34px; }
