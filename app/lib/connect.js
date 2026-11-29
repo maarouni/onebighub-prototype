@@ -64,7 +64,7 @@ export const MESSAGE_TEMPLATES = {
 // Placeholder network (Cesar's Figma uses sample names too) — shown until
 // real people join through my QR code.
 export const SAMPLE_NETWORK = [
-  { id: "s1", name: "Angel Claus", title: "President", business: "NorthPoleTech.com", phone: "1-976-TECHIES", email: "AClaus@NorthPoleTech.com", city: "Xmasville, North Pole", level: "intro", professional: "connection", personal: "friend", followUp: "04", offersReferral: true, sample: true },
+  { id: "s1", name: "Mrs Holly Claus", title: "Da Boss", business: "SugarMama.com", phone: "1 800 GET-BAKD", email: "MrsClaus@SugarMama.com", city: "Xmasville, North Pole, Earth", level: "intro", professional: "connection", personal: "friend", followUp: "04", offersReferral: true, sample: true },
   { id: "s2", name: "Jack Frost", title: "Owner", business: "Jack Frost Heating & Cooling", phone: "1-800-TOO-COOL", email: "jack@jackfrost.com", city: "Xmasville, North Pole", level: "1", professional: "colleague", followUp: "03", sample: true },
   { id: "s3", name: "Holly Berry", title: "Realtor", business: "Berry Homes", city: "Pleasanton, CA", level: "1", professional: "referral", followUp: "05", offersReferral: true, sample: true },
   { id: "s4", name: "Nick Cole", title: "CPA", business: "Cole & Co.", city: "Dublin, CA", level: "2", professional: "connection", followUp: "02", sample: true },

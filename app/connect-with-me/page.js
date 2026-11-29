@@ -110,7 +110,7 @@ export default function ConnectSteps13() {
       </SectionBar>
 
       <span id="relationship" />
-      <SectionBar n={2} icon="idxAssign" title="Assign My Relationship & Notes" hint="Private" className="cw-sec-gray">
+      <SectionBar n={2} icon="idxAssign" title="Assign My Relationship" className="cw-sec-gray">
         <div className="cw-s2">
           <div className="cw-s2-left">
             <div className="cw-box">

@@ -27,7 +27,6 @@ export function MessageSection({ step = 5 }) {
   useEffect(() => {
     setMe(getProfile());
     setReal(getNetwork());
-    setStamp(new Date().toLocaleString("en-US", { month: "2-digit", day: "2-digit", year: "2-digit", hour: "numeric", minute: "2-digit" }));
   }, []);
 
   const people = real.length === 0 ? SAMPLE_NETWORK : real;
@@ -52,7 +51,7 @@ export function MessageSection({ step = 5 }) {
   return (
     <>
       <span id="message" />
-      <SectionBar n={step} icon="idxMessages" title="Send a Message">
+      <SectionBar n={step} icon="idxMessages" title="Send a Message" hint="To my network connections">
         <div className="cw-box">
           <span><b>SEARCH Individuals</b> <i>Select one at a time</i></span>
           <input type="text" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Submit Here" onKeyDown={(e) => { if (e.key === "Enter") { setApplied(q); setIdx(0); } }} />
@@ -67,7 +66,7 @@ export function MessageSection({ step = 5 }) {
           ))}
         </div>
         <label className="cw-box cw-msg">
-          <span><b>Message</b> <span className="cw-red">{stamp}</span></span>
+          <span><b>Message</b> <span className="cw-red">{stamp || "MM/DD/YY xx:xx pm"}</span></span>
           <textarea rows={6} value={text} onChange={(e) => setText(e.target.value)} placeholder="Write your message, or pick a template above." />
         </label>
         <CardAndPitch p={me} placeholder />

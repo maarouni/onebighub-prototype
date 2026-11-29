@@ -12,9 +12,9 @@ import { getNetwork, SAMPLE_NETWORK, FOLLOW_UP, relsOf } from "../lib/connect";
 // Connect with Me ! page. Visitors who aren't signed in see Santa Claus's
 // sample mini-card and node graph first, THEN sign up — no leap of faith.
 // After Sign Up / Log In they see their own mini-card and network.
-const REL_OPTS = [["referrals", "Referrals"], ["connection", "Connect"], ["colleague", "Colleagues"], ["friend", "Friends"], ["family", "Family"]];
+const REL_OPTS = [["referrals", "Referrals"], ["connection", "Connections"], ["colleague", "Colleagues"], ["friend", "Friends"], ["family", "Family"]];
 const LEVEL_OPTS = [["intro", <>My Introductions <i>Level 1</i></>], ["1", <>My Connect <i>Level 1</i></>], ["2", <>My Connect <i>Level 2</i></>], ["3", <>My Connect <i>Level 3</i></>]];
-export const SANTA = { name: "Santa Claus", title: "Chief Gift Officer", business: "Santa's Workshop", phone: "1-800-HO-HO-HO", email: "santa@northpole.example", city: "North Pole, AK", pitchTitle: "Making spirits bright since forever", pitch: "I lead a global team that designs, builds and delivers gifts to every good girl and boy — on time, every year." };
+export const SANTA = { name: "Santa Claus", title: "PhD, Big Kahuna", business: "SantasWorkshop.com", phone: "1 800 NAUGHTY", email: "Santa@SantasWorkshop.com", city: "Xmasville, North Pole, Earth", pitchTitle: "Elevator Pitch", pitch: "A brief, persuasive summary of yourself that takes about 30 to 60 seconds to deliver - roughly the length of a short elevator ride" };
 
 export default function NetworkSection({ step = 3 }) {
   const [me, setMe] = useState(null);
@@ -27,7 +27,7 @@ export default function NetworkSection({ step = 3 }) {
   const [relNone, setRelNone] = useState(false);
   const [lvl, setLvl] = useState([]);
   const [lvlNone, setLvlNone] = useState(false);
-  const [offer, setOffer] = useState("both");
+  const [offer, setOffer] = useState("no");
   useEffect(() => { setMe(getProfile()); setReal(getNetwork()); setLoggedIn(!!getUser()); }, []);
   const sample = !loggedIn || real.length === 0;
   const people = sample ? SAMPLE_NETWORK : real;
@@ -45,7 +45,7 @@ export default function NetworkSection({ step = 3 }) {
   }), [people, follow, rel, relNone, lvl, lvlNone, offer]);
   const n = (f) => people.filter(f).length;
 
-  const toggleBtn = <button type="button" className="cw-dispf" onClick={() => setShowFilters((v) => !v)}>{showFilters ? "Hide Filters" : "Display Filters"}</button>;
+  const toggleBtn = <button type="button" className="cw-dispf" onClick={() => setShowFilters((v) => !v)}>{"Display Filters"}</button>;
 
   return (
     <>
@@ -79,8 +79,7 @@ export default function NetworkSection({ step = 3 }) {
                 {LEVEL_OPTS.map(([id, l]) => <Option key={id} checked={lvl.includes(id)} onChange={() => { setLvlNone(false); tog(lvl, setLvl, id); }} label={l} />)}
               </Box>
               <Box title="Offering $ Referrals" icon={<RefIcon />}>
-                <Option type="radio" name="cw-offer" checked={offer === "both"} onChange={() => setOffer("both")} label="Both" def />
-                <Option type="radio" name="cw-offer" checked={offer === "no"} onChange={() => setOffer("no")} label="No" />
+                                <Option type="radio" name="cw-offer" checked={offer === "no"} onChange={() => setOffer("no")} label="No" def />
                 <Option type="radio" name="cw-offer" checked={offer === "yes"} onChange={() => setOffer("yes")} label="Yes" />
               </Box>
             </div>

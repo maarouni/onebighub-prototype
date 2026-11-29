@@ -30,7 +30,7 @@ export default function ConnectSteps46() {
   const [relNone, setRelNone] = useState(false);
   const [lvl, setLvl] = useState([]);
   const [lvlNone, setLvlNone] = useState(false);
-  const [offer, setOffer] = useState("both");
+  const [offer, setOffer] = useState("no");
   // messages
   const [q, setQ] = useState("");
   const [applied, setApplied] = useState("");
@@ -74,7 +74,7 @@ export default function ConnectSteps46() {
     setUserState(getUser());
     say(`Welcome back, ${name}.`);
   }
-  useEffect(() => { setUserState(getUser()); setMe(getProfile()); setReal(getNetwork()); setStamp(new Date().toLocaleString("en-US", { month: "2-digit", day: "2-digit", year: "2-digit", hour: "numeric", minute: "2-digit" })); }, []);
+  useEffect(() => { setUserState(getUser()); setMe(getProfile()); setReal(getNetwork()); }, []);
   const sample = real.length === 0;
   const people = sample ? SAMPLE_NETWORK : real;
   const tog = (list, set, v) => set(list.includes(v) ? list.filter((x) => x !== v) : [...list, v]);
@@ -109,7 +109,7 @@ export default function ConnectSteps46() {
     say(`Saved to My Messages (Dashboards)${to.sample ? " — sample contact, nothing was sent" : ""}.`);
   }
 
-  const toggleBtn = <button type="button" className="cw-dispf" onClick={() => setShowFilters((v) => !v)}>{showFilters ? "Hide Filters" : "Display Filters"}</button>;
+  const toggleBtn = <button type="button" className="cw-dispf" onClick={() => setShowFilters((v) => !v)}>{"Display Filters"}</button>;
 
   return (
     <ConnectPage>
@@ -180,7 +180,7 @@ export default function ConnectSteps46() {
       </SectionBar>
 
       <span id="message" />
-      <SectionBar n={5} icon="idxMessages" title="Send a Message">
+      <SectionBar n={5} icon="idxMessages" title="Send a Message" hint="To my network connections">
         <div className="cw-box">
           <span><b>SEARCH Individuals</b> <i>Select one at a time</i></span>
           <input type="text" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Submit Here" onKeyDown={(e) => { if (e.key === "Enter") { setApplied(q); setIdx(0); } }} />
@@ -196,7 +196,7 @@ export default function ConnectSteps46() {
           ))}
         </div>
         <label className="cw-box cw-msg">
-          <span><b>Message</b> <span className="cw-red">{stamp}</span></span>
+          <span><b>Message</b> <span className="cw-red">{stamp || "MM/DD/YY xx:xx pm"}</span></span>
           <textarea rows={6} value={text} onChange={(e) => setText(e.target.value)} placeholder="Write your message, or pick a template above." />
         </label>
         <CardAndPitch p={me} placeholder />
