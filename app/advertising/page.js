@@ -153,7 +153,7 @@ export default function Achieve() {
 
         <div className="pe-connect">
           <a href="/connect" className="pe-dig-title pe-connect-head"><img src="/icons/cesar/connect-globe.png" alt="" width="24" height="24" /><b>Connect</b></a>
-          <div className="pe-crow"><span className="pe-clabel"><i>Individuals, Businesses</i></span></div>
+          <div className="pe-crow"><span className="pe-clabel"><i>Individuals, Businesses</i></span><span /></div>
           <div className="pe-crow"><span className="pe-clabel"><i>Organizations, Groups</i></span><span><i>Assign your Membership Status</i></span></div>
           <div className="pe-crow"><span className="pe-clabel"><i>Individuals</i></span><span><i>Political Candidates</i></span></div>
           <div className="pe-crow"><span className="pe-clabel"><i>Individuals</i></span><span><i>Romantic Matchmaking</i></span></div>

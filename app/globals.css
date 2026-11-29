@@ -4827,3 +4827,12 @@ section.pe-box .pe-digests .pe-dig > svg { width: 20px !important; height: 20px 
 section.pe-box .pe-connect-head img { margin-left: 13.7px !important; }
 section.pe-box .pe-ico-fig { margin-left: 12px !important; }
 section.pe-box .pe-digests .pe-dig { margin-left: 12px; }
+
+/* Nov 29 (Figma): Connect rows share one grid so the right column starts 2 spaces after the longest left label; the three filter boxes fill the width */
+section.pe-box .pe-connect { display: grid; grid-template-columns: max-content max-content; column-gap: 18px; }
+section.pe-box .pe-connect .pe-crow { display: contents; }
+section.pe-box .pe-connect .pe-connect-head { grid-column: 1 / -1; }
+section.pe-box .pe-crow .pe-clabel { width: auto !important; flex: none !important; }
+section.pe-box .pe-chips { width: 100% !important; max-width: none !important; margin-left: 0 !important; margin-right: 0 !important; justify-content: space-between; gap: 14px !important; }
+section.pe-box .pe-chip-col { flex: 1 1 0 !important; width: auto !important; min-width: 0 !important; }
+section.pe-box:not(:first-of-type) > .pe-chips { margin-left: 0 !important; margin-right: 0 !important; }
