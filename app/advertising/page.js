@@ -44,7 +44,7 @@ export default function Achieve() {
       <section className="ad-box pe-box">
         <h2><Glyph name="login" size={34} /> <span>Introduce Others to onebig<span className="cw-red" style={{ display: "inline" }}>HUB</span></span></h2>
         <p className="pe-intro-line"><b className="cw-red"><i>No-Cost and Easy !&nbsp;</i></b> <b>With your QR Code and Custom Marketing Collateral</b></p>
-        <p className="pe-intro-plain"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true" style={{ verticalAlign: "-2px", marginRight: 2 }}><circle cx="12" cy="12" r="10" /><path d="M10 17l5-5-5-5" /><path d="M15 12H3" /></svg>&nbsp;&nbsp;<a href="/registration/signup" style={{ textDecoration: "none", color: "#14286e" }}><b style={{ color: "#14286e" }}>Sign Up Today</b></a> Create your profile(s), submit and edit your listings</p>
+        <p className="pe-intro-plain"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true" style={{ verticalAlign: "-2px", marginRight: 2 }}><circle cx="12" cy="12" r="10" /><path d="M10 17l5-5-5-5" /><path d="M15 12H3" /></svg>&nbsp;&nbsp;<a href="/registration/signup" style={{ textDecoration: "none", color: "var(--cg-blue)" }}><b style={{ color: "var(--cg-blue)" }}>Sign Up Today</b></a> Create your profile(s), submit and edit your listings</p>
         <p className="pe-intro-plain"><Glyph name="dashboards" size={16} />&nbsp; <a href="https://onebighub.vercel.app/dashboards" className="pe-dash-link">Manage Your Dashboards</a></p>
       </section>
 
