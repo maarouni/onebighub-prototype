@@ -4817,3 +4817,13 @@ section.pe-box p a.pe-dash-link { color: var(--cg-blue) !important; text-decorat
 
 /* Tax icon is 64x111 artwork: keep its real proportions (the generic h2 icon rule forces 44x44) */
 section.pe-box > h2 > img.pe-tax-ico { width: 34px !important; height: 59px !important; flex: 0 0 34px; }
+
+/* Nov 29 (Cesar): marketplace icons one size larger and lined up under the M of My Marketplace */
+section.pe-box .pe-ico-fig, section.pe-box .pe-connect-head img { width: 32px !important; height: 32px !important; margin-left: 11px !important; }
+section.pe-box .pe-filter-ico { width: 32px !important; height: 32px !important; }
+section.pe-box .pe-digests .pe-dig { margin-left: 11px; }
+section.pe-box .pe-digests .pe-dig > img { width: 22px !important; height: 22px !important; }
+section.pe-box .pe-digests .pe-dig > svg { width: 20px !important; height: 20px !important; }
+section.pe-box .pe-connect-head img { margin-left: 13.7px !important; }
+section.pe-box .pe-ico-fig { margin-left: 12px !important; }
+section.pe-box .pe-digests .pe-dig { margin-left: 12px; }
