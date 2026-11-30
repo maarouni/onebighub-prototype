@@ -4837,3 +4837,6 @@ section.pe-box .pe-chips { width: 100% !important; max-width: none !important; m
 section.pe-box .pe-chip-col { flex: 1 1 0 !important; width: auto !important; min-width: 0 !important; }
 section.pe-box:not(:first-of-type) > .pe-chips { margin-left: 0 !important; margin-right: 0 !important; }
 section.pe-box:not(:first-of-type) > .pe-chips { margin-left: 69px !important; margin-right: 5px !important; width: auto !important; }
+/* Nov 30: Connect items and the lower marketplace text start under the Connect word */
+section.pe-box .pe-connect .pe-clabel { margin-left: 15.5px; }
+section.pe-box .pe-digests .pe-dig > span { margin-left: 13.6px; }
