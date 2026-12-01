@@ -4143,6 +4143,7 @@ body:has(.ref-page) { background: #cfcfcf !important; }
 .rt-barter { margin-top: 6px; }
 .rt-barter .cw-body { background: #f2f2f2; border-radius: 14px; padding: 8px; display: flex; flex-direction: column; gap: 8px; }
 .rt-barter .cw-body > * { background: transparent !important; }
+.rt-barter .cw-submit { background: var(--cg-red) !important; }
 .rt-barter .cw-body > .pk-part { background: transparent !important; border: 0 !important; }
 .rt-barter .cw-bar { padding-left: 20px !important; }
 .rg-back { position: fixed; inset: 0; background: rgba(0,0,0,.45); z-index: 1000; display: flex; align-items: center; justify-content: center; padding: 16px; }
