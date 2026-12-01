@@ -11,7 +11,7 @@ const CARDS = [
   },
   {
     href: "/connect-with-me", img: "/icons/connections.png", title: "Connect", head: <>Performance-Based Marketing <span className="cw-red">*</span></>,
-    lines: [<><b>Custom Profiles</b>&nbsp;-&nbsp;&nbsp;<i>Individual, Biz, Org, Group</i></>, <><b>Virtual Biz Card</b>&nbsp;-&nbsp;&nbsp;<i>Add Notes, View Node Graphs</i></>],
+    lines: [<><b>Custom Profiles</b>&nbsp;-&nbsp;&nbsp;<i>Individual, Biz, Org, Group</i></>, <><b>Virtual Biz Card</b>&nbsp;-&nbsp;&nbsp;<i>Add Notes, Customize Node Graphs</i></>],
   },
   {
     href: "/advertising", img: "/icons/achieve.png", title: "Achieve", head: "Profit-Sharing System",
