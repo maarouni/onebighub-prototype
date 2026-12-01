@@ -4849,3 +4849,4 @@ section.pe-box .pe-digests .pe-dig > span { margin-left: 13.6px; }
 section.pe-box a[href="/registration/signup"]:hover, section.pe-box p a.pe-dash-link:hover, section.pe-box p a[href="/referrals"]:hover, section.pe-box a.pe-connect-head:hover b { text-decoration: underline !important; }
 section.pe-box a.pe-connect-head:hover b { text-decoration: underline !important; }
 .rt-table .rt-sub { display: inline; margin-left: 9px; font-size: 14px; }
+.rt-table td.cw-red { color: #111 !important; }
