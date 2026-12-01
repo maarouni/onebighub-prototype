@@ -40,7 +40,7 @@ export default function Rates() {
       <div className="rt-head"><b>Title</b><b>Brief Descriptions</b><b>Rates <span className="cw-red">*</span></b></div>
       {CARDS.map((c, i) => (
         <section key={i} className="ad-box rt-card">
-          <span className="rt-icon">{c.img ? <img src={c.img} alt="" width="56" height="56" /> : <Glyph name={c.icon} size={52} strokeWidth={1.3} />}</span>
+          <span className="rt-icon">{c.img ? <img src={c.img} alt="" width="68" height="68" /> : <Glyph name={c.icon} size={68} strokeWidth={1.3} />}</span>
           <div className="rt-body">
             <h3>{c.href ? <a href={c.href}>{c.title}</a> : c.title}</h3>
             <table className="rt-table"><tbody>{c.rows.map(([k, v], j) => <tr key={j}><td>{k}</td><td className="cw-red">{v}</td></tr>)}</tbody></table>
