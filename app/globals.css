@@ -4788,6 +4788,7 @@ section.pe-box:not(:first-of-type) > :not(h2) { margin-left: 58px !important; }
 .pe-tax-table td { overflow-wrap: anywhere; }
 .pe-steps > li { display: list-item; }
 .pe-steps > li > b { display: inline-block; min-width: 170px; }
+.pe-steps > li > a:first-child { display: inline-block; min-width: 170px; }
 .pe-tax .pe-more { font-family: inherit; font-size: 16px; }
 .pe-tax-wrap { width: 100%; overflow-x: auto; }
 .pe-tax-table { width: 100% !important; box-sizing: border-box; }
