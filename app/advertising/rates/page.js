@@ -51,7 +51,7 @@ const CARD_SVG = {
 // Advertising / ticket numbers come from lib/adRates so they change in one place.
 const $ = (n) => `$ ${n < 1 ? n.toFixed(n < 0.01 ? 3 : 2) : n}`;
 const CARDS = [
-  { icon: "idxIntro", title: <>Profit-Share Distribution<br />Introductions / Referrals</>, rows: [["Connector (A)", "70 %"], [<>onebig<span className="cw-red">HUB</span>.com</>, "30 %"]],
+  { icon: "idxIntro", img: "/icons/cesar/rates-intro-network.png", title: <>Profit-Share Distribution<br />Introductions / Referrals</>, rows: [["Connector (A)", "70 %"], [<>onebig<span className="cw-red">HUB</span>.com</>, "30 %"]],
     note: <><b className="cw-red">Note:</b> The Connector (A) can also earn from Participants (B, C) when both offer referrals</> },
   { icon: "moneyBag", title: <>Profit-Share Distribution<br />Advertising, Sales &amp; Ticket Fees</>, rows: [["Profile - 1 Level away from Vendor", "5 %"], ["Profile - 2 Levels away from Vendor", "3 %"], ["Profile - 3 Levels away from Vendor", "2 %"], [<>onebig<span className="cw-red">HUB</span>.com</>, "90 %"]] },
   { icon: "megaphone", title: "Advertising - Listings", href: "/advertising/calculate", rows: [["Regular Listing", "$ Free"], ["Premier Listing, per view", $(RATES.premierPerView)], ["Premier Listing, per click", $(RATES.premierPerClick)], [<><Glyph name="barter" size={14} /> Barter for Premier Listing <i className="rt-sub">Subject to approval</i></>, <b style={{ color: "#111" }}>$ TBD</b>]] },
