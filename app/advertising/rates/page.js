@@ -56,7 +56,6 @@ export default function Rates() {
           {msg && <p className="nt-hint">{msg}</p>}
         </Bar>
       </div>
-      <p className="nt-hint">Details: <a href="/advertising/expos">Networking Expos</a> · <a href="/advertising/dinners">Networking Dinners</a> · <a href="/advertising/workshops">Workshops</a> · <a href="/advertising/participation">Event Participation</a></p>
     </AdPage>
   );
 }
