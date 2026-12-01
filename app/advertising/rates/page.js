@@ -9,6 +9,44 @@ import { SectionForm, hasData } from "../../components/PartForm";
 import { BARTER_AD, newRequest } from "../../lib/adRequests";
 import { getProfile } from "../../lib/profile";
 
+// Approximate Figma card icons (drawn to match Cesar's Rates screenshot).
+const CARD_SVG = {
+  idxIntro: (
+    <svg width="68" height="68" viewBox="0 0 68 68" fill="none" stroke="#111" strokeWidth="2" aria-hidden="true">
+      <path d="M14 26 Q34 4 54 26" stroke="#d32f2f" strokeWidth="2.2" />
+      <circle cx="34" cy="20" r="5" />
+      <path d="M26 30 Q34 26 42 30" />
+      <circle cx="18" cy="42" r="5" />
+      <circle cx="50" cy="42" r="5" />
+      <path d="M10 56 Q18 48 26 56" />
+      <path d="M42 56 Q50 48 58 56" />
+    </svg>
+  ),
+  moneyBag: (
+    <svg width="68" height="68" viewBox="0 0 68 68" aria-hidden="true">
+      <defs><linearGradient id="pieG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#4fa3ff" /><stop offset="1" stopColor="#1c6ee8" /></linearGradient></defs>
+      <path d="M34 36 L34 6 A30 30 0 1 1 6 44 Z" fill="url(#pieG)" />
+      <path d="M38 32 L62 32 A28 28 0 0 1 40 58 Z" fill="none" stroke="#111" strokeWidth="2" />
+    </svg>
+  ),
+  megaphone: (
+    <svg width="68" height="68" viewBox="0 0 68 68" fill="none" stroke="#111" strokeWidth="2" strokeLinejoin="round" aria-hidden="true">
+      <path d="M12 28 L30 20 L30 46 L12 38 Z" />
+      <path d="M18 38 L24 54 L30 52 L26 40" />
+      <path d="M38 22 L46 16" />
+      <path d="M38 34 L50 34" />
+      <path d="M38 46 L46 52" />
+    </svg>
+  ),
+  idxProduct: (
+    <svg width="68" height="68" viewBox="0 0 68 68" fill="none" stroke="#111" strokeWidth="2" strokeLinejoin="round" aria-hidden="true">
+      <path d="M34 8 L58 20 L58 48 L34 60 L10 48 L10 20 Z" />
+      <path d="M10 20 L34 32 L58 20" />
+      <path d="M34 32 L34 60" />
+    </svg>
+  ),
+};
+
 // Promote & Earn — Rates (Cesar's Figma Rev 261116): one table of all rates.
 // Advertising / ticket numbers come from lib/adRates so they change in one place.
 const $ = (n) => `$ ${n < 1 ? n.toFixed(n < 0.01 ? 3 : 2) : n}`;
@@ -40,7 +78,7 @@ export default function Rates() {
       <div className="rt-head"><b>Title</b><b>Brief Descriptions</b><b>Rates <span className="cw-red">*</span></b></div>
       {CARDS.map((c, i) => (
         <section key={i} className="ad-box rt-card">
-          <span className="rt-icon">{c.img ? <img src={c.img} alt="" width="68" height="68" /> : <Glyph name={c.icon} size={68} strokeWidth={1.3} />}</span>
+          <span className="rt-icon">{c.img ? <img src={c.img} alt="" width="68" height="68" /> : CARD_SVG[c.icon] || <Glyph name={c.icon} size={68} strokeWidth={1.3} />}</span>
           <div className="rt-body">
             <h3>{c.href ? <a href={c.href}>{c.title}</a> : c.title}</h3>
             <table className="rt-table"><tbody>{c.rows.map(([k, v], j) => <tr key={j}><td>{k}</td><td className="cw-red">{v}</td></tr>)}</tbody></table>
