@@ -4844,3 +4844,4 @@ section.pe-box:not(:first-of-type) > .pe-chips { margin-left: 69px !important; m
 /* Nov 30: Connect items and the lower marketplace text start under the Connect word */
 section.pe-box .pe-connect .pe-clabel { margin-left: 15.5px; }
 section.pe-box .pe-digests .pe-dig > span { margin-left: 13.6px; }
+section.pe-box p a[href="/registration/signup"]:hover, section.pe-box p a.pe-dash-link:hover { text-decoration: underline !important; }
