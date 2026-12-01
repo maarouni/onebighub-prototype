@@ -20,8 +20,8 @@ const CARDS = [
   { icon: "idxProduct", title: "Sales", rows: [["Item Sales Fee", "3 %"], ["Free Events - Per Ticket Fee", "$ Free"], ["Paid Events - Per Ticket Fee", $(RATES.ticketFeePaid)], [<>Private-Label&nbsp; <i>Main Header</i></>, `$ ${RATES.privateLabel}`]] },
   { icon: "expo", title: <>onebig<span className="cw-red">HUB</span> Networking Expos</>, href: "/advertising/expos", rows: [["Ticket with RSVP", "$ Free"], ["Ticket at Door", "$ 10"], ["Exhibitor - 6 ft or 8 ft table with linen", "$ 250"], ["Exhibitor - round cocktail table w/linen", "$ 100"], ["Sponsor - Package Deal", <b style={{ color: "#111" }}>$ TBD</b>], [<><Glyph name="barter" size={14} /> Barter for Participation <i className="rt-sub">Subject to approval</i></>, <b style={{ color: "#111" }}>$ TBD</b>]],
     note: <>Caterer, Beverage Provider (Spirits, Wine)<br />Entertainment, Location<br />Non-Profits, Organizations</> },
-  { icon: "dinner", title: <>onebig<span className="cw-red">HUB</span> Networking Dinners</>, href: "/advertising/dinners", rows: [["Ticket w/RSVP", "$ 25"], ["Ticket at Door", "$ 35"], ["Per Ticket Fee", $(RATES.ticketFeePaid)], [<>Restaurant Host <i>Share Revenue</i></>, <b style={{ color: "#111" }}>$ TBD</b>]] },
-  { icon: "workshop", title: <>onebig<span className="cw-red">HUB</span> Workshops</>, href: "/advertising/workshops", rows: [["Ticket w/RSVP", "$ 10"], ["Ticket at Door", "$ 20"], ["Per Ticket Fee", $(RATES.ticketFeePaid)], [<>Presenter <i>Subject to Approval</i></>, "$ Free"]] },
+  { icon: "dinner", title: <>onebig<span className="cw-red">HUB</span> Networking Dinners</>, href: "/advertising/dinners", rows: [["Ticket w/RSVP", "$ 25"], ["Ticket at Door", "$ 35"], ["Per Ticket Fee", $(RATES.ticketFeePaid)], [<>Restaurant Host&nbsp; <i>Share Revenue</i></>, <b style={{ color: "#111" }}>$ TBD</b>]] },
+  { icon: "workshop", title: <>onebig<span className="cw-red">HUB</span> Workshops</>, href: "/advertising/workshops", rows: [["Ticket w/RSVP", "$ 10"], ["Ticket at Door", "$ 20"], ["Per Ticket Fee", $(RATES.ticketFeePaid)], [<>Presenter&nbsp; <i>Subject to Approval</i></>, "$ Free"]] },
 ];
 
 export default function Rates() {
