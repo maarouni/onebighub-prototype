@@ -174,11 +174,11 @@ export default function Achieve() {
         </div>
 
         <div className="pe-digests">
-          <a href="/calendar" className="pe-dig"><img src="/icons/calendar.png" alt="" width="20" height="20" /><span><b>One Big Calendar</b><span className="pe-dig-desc">Assign your Attendance Status, Sell tickets, Plan Potlucks, ...</span></span></a>
-          <a href="/employment" className="pe-dig"><Glyph name="idxBriefcase" size={18} /><span><b>Employment</b><span className="pe-dig-desc">Assign your Employment Application Status</span></span></a>
-          <a href="/discounts" className="pe-dig"><Glyph name="discount" size={18} /><span><b>Deals</b> <i className="pe-hint">Premier Listings only</i><span className="pe-dig-desc">Distribute certificates as discounts, gifts, incentives, raffle prizes, or rewards !</span></span></a>
-          <a href="/listings?type=Pay-It-Forward" className="pe-dig"><Glyph name="idxHeart" size={18} /><span><b>Pay-It-Forward</b> <i className="pe-hint">No-Cost Premier Listings</i><span className="pe-dig-desc">Donate, Volunteer - Be the reason someone smiles today !</span></span></a>
-          <a href="/notifications" className="pe-dig"><Glyph name="idxBell" size={18} /><span><b>Custom Notifications</b><span className="pe-dig-desc">Avoid costly newsletter email blast services<br />Assign your Frequency to Post / Receive Notifications by email and/or text</span></span></a>
+          <a href="/calendar" className="pe-dig"><img src="/icons/cesar/filter-calendar.png" alt="" width="20" height="20" /><span><b>One Big Calendar</b><span className="pe-dig-desc">Assign your Attendance Status, Sell tickets, Plan Potlucks, ...</span></span></a>
+          <a href="/employment" className="pe-dig"><img src="/icons/cesar/filter-employment.png" alt="" width="20" height="20" /><span><b>Employment</b><span className="pe-dig-desc">Assign your Employment Application Status</span></span></a>
+          <a href="/discounts" className="pe-dig"><img src="/icons/cesar/filter-deals.png" alt="" width="20" height="20" /><span><b>Deals</b> <i className="pe-hint">Premier Listings only</i><span className="pe-dig-desc">Distribute certificates as discounts, gifts, incentives, raffle prizes, or rewards !</span></span></a>
+          <a href="/listings?type=Pay-It-Forward" className="pe-dig"><img src="/icons/cesar/filter-pay-it-forward.png" alt="" width="20" height="20" /><span><b>Pay-It-Forward</b> <i className="pe-hint">No-Cost Premier Listings</i><span className="pe-dig-desc">Donate, Volunteer - Be the reason someone smiles today !</span></span></a>
+          <a href="/notifications" className="pe-dig"><img src="/icons/cesar/filter-notifications.png" alt="" width="20" height="20" /><span><b>Custom Notifications</b><span className="pe-dig-desc">Avoid costly newsletter email blast services<br />Assign your Frequency to Post / Receive Notifications by email and/or text</span></span></a>
         </div>
       </section>
     </AdPage>
