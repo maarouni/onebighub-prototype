@@ -3993,7 +3993,7 @@ body:has(.ref-page) { background: #cfcfcf !important; }
 .pe-levels i { width: 2px; height: 14px; background: #111; }
 .pe-levels b { border: 1px solid #999; padding: 8px 6px; font-weight: 400; font-style: italic; }
 /* Rates */
-.rt-head { display: grid; grid-template-columns: 140px 1fr 90px; background: #ffd200; border: 1px solid #e0b400; border-radius: 999px; padding: 4px 14px; font-size: 15px; margin-bottom: 8px; }
+.rt-head { display: grid; grid-template-columns: 140px 1fr 90px; background: #ffd200; border: 1px solid #e0b400; border-radius: 999px; padding: 4px 14px; font-size: 20px; margin-bottom: 8px; }
 .rt-head b:nth-child(2) { text-align: center; } .rt-head b:last-child { text-align: right; }
 .rt-card { display: grid !important; grid-template-columns: 140px 1fr; gap: 10px; align-items: start; margin-bottom: 8px; }
 .rt-icon { display: flex; justify-content: center; padding-top: 6px; }

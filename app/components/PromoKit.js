@@ -83,6 +83,10 @@ export function EventCarousel({ events, index, onIndex }) {
 
 export const optKey = (x) => (Array.isArray(x) ? x.filter(Boolean).join(" ") : x);
 
+// onebigHUB is always bold "onebig" + burgundy "HUB" (Cesar, Dec 2), also in plain-text labels.
+export const hubify = (s) => (typeof s !== "string" ? s : s.split("onebigHUB").flatMap((part, i, arr) =>
+  (i < arr.length - 1 ? [part, <span key={i}><b>onebig</b><b className="cw-red">HUB</b></span>] : [part])));
+
 // Blue option circles ("o Venue"); multi-select. options: [label, hint?].
 export function Options({ options, value = [], onChange, single = false }) {
   const toggle = (o) => onChange(single ? [o] : value.includes(o) ? value.filter((x) => x !== o) : [...value, o]);
@@ -94,7 +98,7 @@ export function Options({ options, value = [], onChange, single = false }) {
         return (
           <label key={o} className={`pk-opt ${value.includes(o) ? "on" : ""}`}>
             <input type={single ? "radio" : "checkbox"} checked={value.includes(o)} onChange={() => toggle(o)} />
-            <span>{label}</span>{hint && <i>{hint}</i>}
+            <span>{hubify(label)}</span>{hint && <i>{hubify(hint)}</i>}
           </label>
         );
       })}
