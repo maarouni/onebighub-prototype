@@ -4863,4 +4863,23 @@ section.pe-box a.pe-connect-head:hover b { text-decoration: underline !important
 /* Rates in the Achieve menu: site blue, burgundy when selected (Cesar, Dec 2) */
 .pm-item .rates-label { color: var(--cg-blue) !important; }
 .pm-item.on .rates-label { color: var(--cg-red) !important; }
+
+/* Calculate page: everything from Section 1 down is 1px larger (Cesar, Dec 2). Elements that set their own size get +1; the rest inherit. */
+.pk-page div.cw-bar.pk-bar-white { font-size: 15px; }
+.pk-page .cw-bar.pk-bar-white > b { font-size: 19px; }
+.pk-page .step-badge { font-size: 13px; }
+.pk-page a.pk-listing { font-size: 14px; }
+.pk-page small { font-size: 11.5px; }
+.pk-page .pk-pager { font-size: 14px; }
+.pk-page section.pk-box { font-size: 14.5px; }
+.pk-page .pk-gold { font-size: 18px; }
+.pk-page th { font-size: 14px; }
+.pk-page label.pk-opt { font-size: 14px; }
+.pk-page label.pk-opt i { font-size: 13.5px; }
+.pk-page button.pk-cart { font-size: 15px; }
+.pk-page .pk-note ul { font-size: 14px; }
+/* D = A x B x C totals are bold (Cesar, Dec 2) */
+.pk-page .pk-d td { font-weight: 700 !important; }
+.pk-page .cw-bar.pk-bar-white > em { font-size: 15px; }
+.pk-page .pk-barter { font-size: 14.5px; }
 .rt-icon > * { flex: none; }
