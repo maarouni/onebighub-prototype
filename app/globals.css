@@ -4763,6 +4763,8 @@ section.pe-box:not(:first-of-type) > :not(h2) { margin-left: 58px !important; }
 .pe-chips, .pe-chip, .pe-chip a, .pe-chip a:visited { font-size: 18px !important; }
 .pe-digests .pe-dig b { font-size: 18px !important; }
 .pe-digests .pe-dig-desc { font-size: 17px; }
+/* Deals "Premier Listings only" and Pay-It-Forward "No-Cost Premier Listings": same size and black as the description, still italic (Cesar, Dec 2) */
+.pe-digests .pe-dig .pe-hint { font-size: 16px !important; color: #000 !important; font-style: italic !important; font-weight: 400; }
 .pe-filter-ico { width: 30px !important; height: 30px !important; object-fit: contain; flex: 0 0 auto; vertical-align: middle; }
 
 .pe-default { color: #000 !important; font-style: italic; }
