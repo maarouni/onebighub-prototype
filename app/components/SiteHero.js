@@ -91,7 +91,7 @@ const PRODUCT_ROW3 = [
 // Custom Digest / EDIT My Listings moved to Find's filter column.
 const PROMO_MENU = [
   [
-    { key: "system", label: "Performance-Based Marketing System", href: "/advertising", icon: "megaphone" },
+    { key: "system", label: "Performance-Based Marketing System", href: "/advertising", icon: "/icons/cesar/menu-megaphone.png" },
     { key: "calculate", label: "Calculate Advertising Cost", href: "/advertising/calculate", icon: "/icons/cesar/calculator.png" },
   ],
   [
