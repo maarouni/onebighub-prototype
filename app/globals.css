@@ -4860,4 +4860,7 @@ section.pe-box a.pe-connect-head:hover b { text-decoration: underline !important
 .rt-barter .pk-opt i { font-size: 17px; }
 .rt-barter .cw-submit { font-size: 17px !important; }
 .pm-item.on i.pm-ink { font-weight: 400 !important; }
+/* Rates in the Achieve menu: site blue, burgundy when selected (Cesar, Dec 2) */
+.pm-item .rates-label { color: var(--cg-blue) !important; }
+.pm-item.on .rates-label { color: var(--cg-red) !important; }
 .rt-icon > * { flex: none; }
