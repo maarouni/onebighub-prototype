@@ -2949,6 +2949,8 @@ button.mini-card:hover { border-color: var(--gold); }
 .pb-icon img { width: 48px; height: 48px; object-fit: contain; display: block; }
 .pb-nav { width: 30px; height: 30px; }
 @media (max-width: 640px) { .pb-icon img { width: 40px; height: 40px; } .page-bar { min-height: 54px; } }
+/* Welcome smiley (Cesar, Dec 2): same 44px box as the old SVG icon, on desktop and phone */
+.pb-icon img.glyph-fig { width: 44px; height: 44px; }
 
 /* One-line hero: "Results-Based • One-Stop Marketing & Revenue-Sharing System" */
 .hh-oneline { margin: 0; padding: 6px 14px; border-radius: 999px; text-align: center; font-size: 17px; font-weight: 700; line-height: 1.3; }

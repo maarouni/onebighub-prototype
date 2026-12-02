@@ -21,7 +21,7 @@ const CARDS = [
 
 export default function Home() {
   return (
-    <PageTemplate section={null} title={<i>Welcome !</i>} icon="smiley" tiles={false} legend={false}>
+    <PageTemplate section={null} title={<i>Welcome !</i>} icon="welcomeSmile" tiles={false} legend={false}>
       <div className="home-cards">
         {CARDS.map((c) => (
           <a key={c.title} href={c.href} className="home-card">

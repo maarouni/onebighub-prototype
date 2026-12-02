@@ -180,7 +180,7 @@ export const LEGEND = [
 // Figma file, not hand-drawn. Anything listed here renders his image instead of an SVG.
 // Icon names the site already used (info, print, login, ...) now point at his versions.
 const FIG = {
-  info: "info", dashboards: "dashboards", settings: "gear", pdf: "download", print: "print", login: "login",
+  welcomeSmile: "welcome-smile", info: "info", dashboards: "dashboards", settings: "gear", pdf: "download", print: "print", login: "login",
   figDigest: "digest", figEdit: "edit", figConnDigest: "connections-digest", figViewProfile: "view-profile", figEditProfile: "edit-profile",
   pagePrev: "prev", pageNext: "next", clearX: "clear-x", figConnect: "connect", figBack: "back",
   typeIndividual: "type-individual", typeBiz: "type-biz", typeOrg: "type-org", typeGroup: "type-group",
