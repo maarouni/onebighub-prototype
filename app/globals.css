@@ -4005,7 +4005,7 @@ body:has(.ref-page) { background: #cfcfcf !important; }
 .rt-sub { display: block; font-size: 13px; }
 .rt-note { margin: 4px 0 0; font-size: 17px; }
 .rt-body > b, .rt-body > span, .rt-body > div > b { font-size: 17px; }
-.rt-foot { background: #fff; border: 1px solid #333; border-radius: 999px; padding: 4px 20px; font-size: 16px; margin: 4px 0 8px; }
+.rt-foot { background: #fff; border: 1px solid #333; border-radius: 999px; padding: 4px 20px; font-size: 17px; margin: 4px 0 8px; }
 @media (max-width: 760px) {
   .pm-menu, .pe-share { grid-template-columns: 1fr; }
   .pe-levels { flex-direction: row; justify-content: center; } .pe-levels i { width: 14px; height: 2px; }
