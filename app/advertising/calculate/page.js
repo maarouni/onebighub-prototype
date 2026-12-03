@@ -76,7 +76,7 @@ export default function CalculatePage() {
               <span>{l.city}, {l.state || "CA"}</span>
               <span>{costLabel(l)} • Expires {shortYmd(l.expires)}</span></span>
             <span className="pk-listing-side"><Glyph name={TYPE_GLYPH[l.type] || "idxProduct"} size={30} /><small>Posted / Revised {shortYmd(l.posted)}</small></span>
-            <span className="pk-listing-pick" aria-hidden="true"><input type="radio" readOnly checked name="pk-listing" /><span className="pk-listing-arrow">›</span></span>
+            <span className="pk-listing-pick" aria-hidden="true"><span className="pk-listing-arrow">›</span></span>
           </a>
         ) : <p className="cw-muted">Loading listings…</p>}
         <PagerRow i={Math.min(i, Math.max(0, list.length - 1))} n={list.length} onGo={setI} word="" />
@@ -89,11 +89,11 @@ export default function CalculatePage() {
             <span><b>SUBMIT Start and End Dates to Advertise</b><br /><i>If applicable, edit these automatically-submitted dates</i></span>
           </div>
           <table className="pk-calc">
-            <thead><tr><th style={{ textAlign: "right" }}>Views/Wk</th><th></th><th>Sections <i>if applicable</i></th></tr></thead>
+            <thead><tr><th style={{ textAlign: "right" }}>Views/Wk</th><th>Clicks / Week</th><th>Sections <i>if applicable</i></th></tr></thead>
             <tbody>{SECTIONS.map(([t, h, v, c], k) => (
               <tr key={t} className={sel[k] ? "" : "off"}>
                 <td className="cw-red" style={{ textAlign: "right" }}>{v.toLocaleString()}</td><td></td>
-                <td><label className="pk-opt on-plain"><input type="checkbox" checked={sel[k]} onChange={() => { setSel(sel.map((x, j) => (j === k ? !x : x))); setDone(false); }} /><span>{t}</span>{h && <i>{h}</i>}</label></td>
+                <td><span className="pk-sec-dot" aria-hidden="true" /><span>{t}</span>{h && <i>{h}</i>}</td>
               </tr>
             ))}</tbody>
           </table>

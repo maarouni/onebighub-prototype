@@ -4897,3 +4897,7 @@ section.pe-box a.pe-connect-head:hover b { text-decoration: underline !important
 /* Calculate page: Premier Listing Details title centered, collapse arrow on the right, collapsed by default. */
 .pk-page .pk-details-bar { position: relative; }
 .pk-page .pk-details-bar > b { position: absolute; left: 0; right: 0; text-align: center; pointer-events: none; }
+/* Calculate page, section 2 (Figma): the sections list uses red dots, not checkboxes. Radios on the listing card removed. */
+.pk-page .pk-sec-dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--cg-red); margin: 0 9px 0 2px; vertical-align: middle; }
+.pk-page .pk-listing-pick input[type="radio"] { display: none; }
+.pk-page .pk-calc td > i { margin-left: 8px; }
