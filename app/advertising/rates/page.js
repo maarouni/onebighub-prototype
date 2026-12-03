@@ -88,7 +88,7 @@ export default function Rates() {
       ))}
       <div className="rt-foot"><span className="cw-red">*</span> <b>Rates</b>&nbsp; <i>Subject to change without notice.&nbsp; Rates do not include credit card fees.</i></div>
       <div id="barter" className="rt-barter">
-        <Bar title={BARTER_AD.title} defaultOpen={false}>
+        <Bar icon="barter" title={BARTER_AD.title} defaultOpen={false}>
           <SectionForm s={BARTER_AD} v={v} onChange={(x) => { setV(x); setMsg(""); }} upload={false} picture />
           <button type="button" className="cw-submit pk-center" onClick={submitBarter}>Submit</button>
           {msg && <p className="nt-hint">{msg}</p>}
