@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { AdPage } from "../../components/AdPages";
 import { Glyph } from "../../components/Icons";
+import CollapseArrow from "../../components/CollapseArrow";
 import { StepBadge } from "../../components/Steps";
 import { PagerRow, CartBar, BarterOption } from "../../components/PromoKit";
 import { fetchListings, costLabel, TYPE_GLYPH } from "../../lib/listings";
@@ -39,6 +40,7 @@ export default function CalculatePage() {
   const [A, setA] = useState({ views: "", clicks: "" });
   const [format, setFormat] = useState("views");
   const [done, setDone] = useState(false);
+  const [detOpen, setDetOpen] = useState(false);
 
   useEffect(() => { fetchListings().then(setList); setStart(plus(0)); setEnd(plus(14)); }, []);
   const l = list[Math.min(i, Math.max(0, list.length - 1))];
@@ -78,7 +80,7 @@ export default function CalculatePage() {
           </a>
         ) : <p className="cw-muted">Loading listings…</p>}
         <PagerRow i={Math.min(i, Math.max(0, list.length - 1))} n={list.length} onGo={setI} word="" />
-        <div className="cw-bar pk-bar-white pk-details-bar"><b>Premier Listing Details</b></div>
+        <div className="cw-bar pk-bar-white pk-details-bar"><b>Premier Listing Details</b><span className="cw-bar-right"><CollapseArrow open={detOpen} onClick={() => setDetOpen((o) => !o)} label="Premier Listing Details" /></span></div>
 
         <Box n={2}>
           <div className="pk-dates">
