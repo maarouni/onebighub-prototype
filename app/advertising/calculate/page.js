@@ -74,9 +74,11 @@ export default function CalculatePage() {
               <span>{l.city}, {l.state || "CA"}</span>
               <span>{costLabel(l)} • Expires {shortYmd(l.expires)}</span></span>
             <span className="pk-listing-side"><Glyph name={TYPE_GLYPH[l.type] || "idxProduct"} size={30} /><small>Posted / Revised {shortYmd(l.posted)}</small></span>
+            <span className="pk-listing-pick" aria-hidden="true"><input type="radio" readOnly checked name="pk-listing" /><span className="pk-listing-arrow">›</span></span>
           </a>
         ) : <p className="cw-muted">Loading listings…</p>}
-        <PagerRow i={Math.min(i, Math.max(0, list.length - 1))} n={list.length} onGo={setI} />
+        <PagerRow i={Math.min(i, Math.max(0, list.length - 1))} n={list.length} onGo={setI} word="" />
+        <div className="cw-bar pk-bar-white pk-details-bar"><b>Premier Listing Details</b></div>
 
         <Box n={2}>
           <div className="pk-dates">

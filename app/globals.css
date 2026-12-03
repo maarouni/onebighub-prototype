@@ -4883,3 +4883,14 @@ section.pe-box a.pe-connect-head:hover b { text-decoration: underline !important
 .pk-page .cw-bar.pk-bar-white > em { font-size: 15px; }
 .pk-page .pk-barter { font-size: 14.5px; }
 .rt-icon > * { flex: none; }
+
+/* Calculate page: radio + arrow on the selected listing, and the Premier Listing Details bar. */
+.pk-page .pk-listing-pick { display: flex; align-items: center; gap: 6px; flex-shrink: 0; align-self: center; }
+.pk-page .pk-listing-pick input[type="radio"] { width: 16px; height: 16px; margin: 0; accent-color: var(--cg-red); }
+.pk-page .pk-listing-arrow { font-size: 22px; line-height: 1; color: var(--cg-red); font-weight: 700; }
+.pk-page .pk-details-bar { margin-top: 6px; }
+/* Calculate page: one body-text size (14.5px) for the listing card, the table and the option labels. */
+.pk-page a.pk-listing, .pk-page a.pk-listing * { font-size: 14.5px !important; }
+.pk-page .pk-calc th, .pk-page .pk-calc td, .pk-page .pk-calc td span, .pk-page label.pk-opt i, .pk-page label.pk-opt { font-size: 14.5px !important; }
+.pk-page .pk-listing-pick .pk-listing-arrow { font-size: 22px !important; }
+.pk-page .pk-pager, .pk-page .pk-pager span, .pk-page .cw-bar.pk-bar-white > em { font-size: 14.5px !important; }
