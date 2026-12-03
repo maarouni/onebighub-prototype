@@ -185,6 +185,7 @@ const FIG = {
   pagePrev: "prev", pageNext: "next", clearX: "clear-x", figConnect: "connect", figBack: "back",
   typeIndividual: "type-individual", typeBiz: "type-biz", typeOrg: "type-org", typeGroup: "type-group",
   organizations: "type-org", dinner: "ev-dinner", workshop: "ev-workshop", expo: "ev-expo",
+  barter: "barter-figma",
 };
 const FIG_WIDE = { expo: true };   // 2:1 photo, not square
 
