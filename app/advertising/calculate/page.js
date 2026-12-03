@@ -87,10 +87,10 @@ export default function CalculatePage() {
             <span><b>SUBMIT Start and End Dates to Advertise</b><br /><i>If applicable, edit these automatically-submitted dates</i></span>
           </div>
           <table className="pk-calc">
-            <thead><tr><th>Views/Wk</th><th>Clicks / Week</th><th>Sections <i>if applicable</i></th></tr></thead>
+            <thead><tr><th>Views/Wk</th><th></th><th>Sections <i>if applicable</i></th></tr></thead>
             <tbody>{SECTIONS.map(([t, h, v, c], k) => (
               <tr key={t} className={sel[k] ? "" : "off"}>
-                <td className="cw-red">{v.toLocaleString()}</td><td className="cw-red">{c.toLocaleString()}</td>
+                <td className="cw-red">{v.toLocaleString()}</td><td></td>
                 <td><label className="pk-opt on-plain"><input type="checkbox" checked={sel[k]} onChange={() => { setSel(sel.map((x, j) => (j === k ? !x : x))); setDone(false); }} /><span>{t}</span>{h && <i>{h}</i>}</label></td>
               </tr>
             ))}</tbody>
