@@ -4983,3 +4983,4 @@ section.pe-box a.pe-connect-head:hover b { text-decoration: underline !important
 .ep-viewer button { background: none; border: 0; cursor: pointer; }
 .ep-page .cw-two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 @media (max-width: 480px) { .ep-page .cw-two { grid-template-columns: 1fr; } }
+.pk-listing-wrap { display: flex; justify-content: center; background: #dcdcdc; border-radius: 10px; padding: 10px; }

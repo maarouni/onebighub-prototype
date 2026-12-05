@@ -69,15 +69,15 @@ export default function CalculatePage() {
         </section>
 
         <div className="cw-bar pk-bar-white"><StepBadge n={1} /><b>Listing(s)</b><em>Select one at a time</em></div>
+        {/* Dec 5 (Cesar): no › arrow — the type icon marks the listing; card sits on a gray band */}
         {l ? (
-          <a className="pk-listing" href="/listings">
+          <div className="pk-listing-wrap"><a className="pk-listing" href="/listings">
             <span><b>{l.type} • {l.name}</b><i>{l.description}</i><b>{l.offeredBy}</b>
               <span>{[(l.delivery || []).join(" / "), l.categories?.join(", "), l.industry].filter(Boolean).join(" • ")}</span>
               <span>{l.city}, {l.state || "CA"}</span>
               <span>{costLabel(l)} • Expires {shortYmd(l.expires)}</span></span>
             <span className="pk-listing-side"><Glyph name={TYPE_GLYPH[l.type] || "idxProduct"} size={30} /><small>Posted / Revised {shortYmd(l.posted)}</small></span>
-            <span className="pk-listing-pick" aria-hidden="true"><span className="pk-listing-arrow">›</span></span>
-          </a>
+          </a></div>
         ) : <p className="cw-muted">Loading listings…</p>}
         <PagerRow i={Math.min(i, Math.max(0, list.length - 1))} n={list.length} onGo={setI} word="" />
         <div className="cw-bar pk-bar-white pk-details-bar"><b>Premier Listing Details</b><span className="cw-bar-right"><CollapseArrow open={detOpen} onClick={() => setDetOpen((o) => !o)} label="Premier Listing Details" /></span></div>
