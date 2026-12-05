@@ -79,7 +79,7 @@ export default function CalculatePage() {
               <span>{l.city}, {l.state || "CA"}</span>
               <span>{costLabel(l)} • Expires {shortYmd(l.expires)}</span></span>
             <span className="pk-listing-side"><Glyph name={TYPE_GLYPH[l.type] || "idxProduct"} size={30} /><small>Posted / Revised {shortYmd(l.posted)}</small></span>
-          </a><label className="pk-listing-sel" aria-label="Select this listing"><input type="radio" name="pk-listing" checked={picked === l.id} onChange={() => setPicked(l.id)} /></label></div>
+          </a><label className="pk-listing-sel" aria-label="Select this listing"><input type="radio" name="pk-listing" checked={picked === l.id} onChange={() => {}} onClick={() => setPicked(picked === l.id ? null : l.id)} /></label></div>
         ) : <p className="cw-muted">Loading listings…</p>}
         {/* Dec 5 (Cesar): Premier Listing Details above the ## of ## pager; both boxes the same size */}
         <div className="cw-bar pk-bar-white pk-details-bar pk-same"><b>Listing Details</b><span className="cw-bar-right"><CollapseArrow open={detOpen} onClick={() => setDetOpen((o) => !o)} label="Listing Details" /></span></div>
@@ -92,10 +92,10 @@ export default function CalculatePage() {
             <span><b>SUBMIT Start and End Dates to Advertise</b><br /><i>If applicable, edit these automatically-submitted dates</i></span>
           </div>
           <table className="pk-calc">
-            <thead><tr><th className="c">Views / Wk</th><th className="c">Clicks / Week</th><th>Sections</th></tr></thead>
+            <thead><tr><th className="c">Views / Wk</th><th className="c">Clicks / Week</th><th className="pk-sec-col">Sections</th></tr></thead>
             {/* Dec 5 (Cesar Figma): two lines, "###,###  Respective Section" */}
             <tbody>{SECTIONS.filter((x, k) => sel[k]).slice(0, 2).map(([t, h, v]) => (
-              <tr key={t}><td className="cw-red c">{v.toLocaleString()}</td><td></td><td className="cw-red">Respective Section</td></tr>
+              <tr key={t}><td className="cw-red c">{v.toLocaleString()}</td><td></td><td className="cw-red pk-sec-col">Respective Section</td></tr>
             ))}</tbody>
           </table>
         </Box>
