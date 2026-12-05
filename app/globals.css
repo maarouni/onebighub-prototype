@@ -5002,3 +5002,6 @@ body.pg-calc .pk-page { zoom: 1.07; }
 .pk-page .pk-d td i { font-weight: 400 !important; }
 .pk-page .pk-d td { padding-top: 22px !important; }
 .pk-page .pk-dates input[type="date"] { font-size: 14px !important; }
+.pk-listing-wrap { background: none !important; padding: 0 !important; gap: 0; align-items: stretch; }
+.pk-listing-sel { display: flex; align-items: center; justify-content: center; width: 26px; background: #ececec; border: 1px solid #e8dc95; border-left: 0; }
+.pk-listing-sel input { width: 14px; height: 14px; margin: 0; accent-color: var(--cg-red); }

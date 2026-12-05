@@ -70,7 +70,7 @@ export default function CalculatePage() {
         </section>
 
         <div className="cw-bar pk-bar-white"><StepBadge n={1} /><b>Listing(s)</b><em>Select one at a time</em></div>
-        {/* Dec 5 (Cesar): no › arrow — the type icon marks the listing; card sits on a gray band */}
+        {/* Dec 5 (Cesar Figma): no › arrow, no gray band; select radio in a column at the right of the card */}
         {l ? (
           <div className="pk-listing-wrap"><a className="pk-listing" href="/listings">
             <span><b>{l.type} • {l.name}</b><i>{l.description}</i><b>{l.offeredBy}</b>
@@ -78,7 +78,7 @@ export default function CalculatePage() {
               <span>{l.city}, {l.state || "CA"}</span>
               <span>{costLabel(l)} • Expires {shortYmd(l.expires)}</span></span>
             <span className="pk-listing-side"><Glyph name={TYPE_GLYPH[l.type] || "idxProduct"} size={30} /><small>Posted / Revised {shortYmd(l.posted)}</small></span>
-          </a></div>
+          </a><label className="pk-listing-sel" aria-label="Select this listing"><input type="radio" checked readOnly /></label></div>
         ) : <p className="cw-muted">Loading listings…</p>}
         {/* Dec 5 (Cesar): Premier Listing Details above the ## of ## pager; both boxes the same size */}
         <div className="cw-bar pk-bar-white pk-details-bar pk-same"><b>Listing Details</b><span className="cw-bar-right"><CollapseArrow open={detOpen} onClick={() => setDetOpen((o) => !o)} label="Listing Details" /></span></div>
