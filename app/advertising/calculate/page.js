@@ -81,7 +81,7 @@ export default function CalculatePage() {
           </a></div>
         ) : <p className="cw-muted">Loading listings…</p>}
         {/* Dec 5 (Cesar): Premier Listing Details above the ## of ## pager; both boxes the same size */}
-        <div className="cw-bar pk-bar-white pk-details-bar pk-same"><b>Listings Details</b><span className="cw-bar-right"><CollapseArrow open={detOpen} onClick={() => setDetOpen((o) => !o)} label="Listings Details" /></span></div>
+        <div className="cw-bar pk-bar-white pk-details-bar pk-same"><b>Listing Details</b><span className="cw-bar-right"><CollapseArrow open={detOpen} onClick={() => setDetOpen((o) => !o)} label="Listing Details" /></span></div>
         <div className="pk-same-pager"><PagerRow i={Math.min(i, Math.max(0, list.length - 1))} n={list.length} onGo={setI} word="" /></div>
 
         <Box n={2}>
