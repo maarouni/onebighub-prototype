@@ -67,7 +67,7 @@ export default function CalculatePage() {
       <div className="cw-page pk-page">
         <section className="pk-head">
           <div><b><span className="cw-red">Performance-Based</span> Marketing System</b><b>Premier Listing:&nbsp; Calculate My Advertising Cost</b></div>
-          <img src="/icons/cesar/calculator.png" alt="" width="30" height="30" className="pk-calc-fig" />{/* Dec 5 (Cesar): same calculator, same size as the Achieve menu icon */}
+          <img src="/icons/cesar/calculator.png" alt="" width="60" height="60" className="pk-calc-fig" />{/* Dec 5 (Cesar): same calculator, same size as the Achieve menu icon */}
         </section>
 
         <div className="cw-bar pk-bar-white"><StepBadge n={1} /><b>Listing(s)</b><em>Select one at a time</em></div>
