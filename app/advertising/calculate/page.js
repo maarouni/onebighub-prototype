@@ -106,7 +106,7 @@ export default function CalculatePage() {
             <tbody>
               <tr>
                 <td className="c"><b className="cw-red">{a.views.toLocaleString()}</b></td>
-                <td className="c"><b className="pk-grey">{a.clicks.toLocaleString()}</b></td>
+                <td className="c"><input className="pk-pill pk-grey" inputMode="numeric" value={A.clicks === "" ? a.clicks.toLocaleString() : A.clicks} onChange={(e) => { setA({ ...A, clicks: e.target.value }); setDone(false); }} aria-label="Total clicks per week" /></td>
                 <td><b>A. SUBMIT <span className="cw-red">My Estimated TOTAL Allotment</span> for ALL Sections</b></td>
               </tr>
               <tr><td className="cw-red c">{B}</td><td className="cw-red c">{B}</td><td><b>B. Advertise for # Weeks</b> <i>Rounded up</i></td></tr>
