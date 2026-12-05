@@ -6,15 +6,15 @@ import PageTemplate from "./components/PageTemplate";
 // cards for Find, Connect and Achieve. The calendar moved to /calendar.
 const CARDS = [
   {
-    href: "/calendar", img: "/icons/find.png", title: "Find", head: "One Big Table of Listings",
+    href: "/calendar", img: "/icons/home/find.png", title: "Find", head: "One Big Table of Listings",
     lines: [<i key="1">Calendar, Marketplace, Opportunities …</i>, <><b>Custom Digests</b>&nbsp;&nbsp;&nbsp;<i>Select Filters, Assign Attendance …</i></>],
   },
   {
-    href: "/connect-with-me", img: "/icons/connections.png", title: "Connect", head: <>Performance-Based Marketing <span className="cw-red">*</span></>,
+    href: "/connect-with-me", img: "/icons/home/connections.png", title: "Connect", head: <>Performance-Based Marketing <span className="cw-red">*</span></>,
     lines: [<><b>Custom Profiles</b>&nbsp;&nbsp;&nbsp;<i>Individual, Biz, Org, Group</i></>, <><b>Virtual Biz Card</b>&nbsp;&nbsp;&nbsp;<i>Add Notes, Customize Node Graphs</i></>],
   },
   {
-    href: "/advertising", img: "/icons/achieve.png", title: "Achieve", head: "Profit-Sharing System",
+    href: "/advertising", img: "/icons/home/achieve.png", title: "Achieve", head: "Profit-Sharing System",
     lines: [<i key="1">Easy&nbsp;&nbsp;•&nbsp;&nbsp;<b className="cw-red">No-Cost</b>&nbsp;&nbsp;•&nbsp;&nbsp;No Membership …</i>, <i key="2">Promote&nbsp;&nbsp;•&nbsp;&nbsp;Buy&nbsp;&nbsp;•&nbsp;&nbsp;Sell&nbsp;&nbsp;•&nbsp;&nbsp;Earn</i>],
   },
 ];
