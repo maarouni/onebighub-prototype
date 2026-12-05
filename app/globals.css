@@ -4998,3 +4998,7 @@ body.pg-calc .pk-page { zoom: 1.07; }
 .pk-page .pk-gold .pk-dollar { color: #111; font-weight: 800; }
 .pk-page .pk-grey { color: #9a9a9a; }
 .pk-page .pk-pill.pk-grey { color: #9a9a9a; }
+/* Dec 5 (Cesar, Calculate): formula not bold, a blank line before D, larger dates */
+.pk-page .pk-d td i { font-weight: 400 !important; }
+.pk-page .pk-d td { padding-top: 22px !important; }
+.pk-page .pk-dates input[type="date"] { font-size: 14px !important; }
