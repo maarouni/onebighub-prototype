@@ -92,11 +92,9 @@ export default function CalculatePage() {
           </div>
           <table className="pk-calc">
             <thead><tr><th className="c">Views / Wk</th><th className="c">Clicks / Week</th><th>Sections</th></tr></thead>
-            <tbody>{SECTIONS.map(([t, h, v, c], k) => (
-              <tr key={t} className={sel[k] ? "" : "off"}>
-                <td className="cw-red c">{v.toLocaleString()}</td><td></td>
-                <td><span>{t}</span>{h && <i>{h}</i>}</td>
-              </tr>
+            {/* Dec 5 (Cesar Figma): two lines, "###,###  Respective Section" */}
+            <tbody>{SECTIONS.filter((x, k) => sel[k]).slice(0, 2).map(([t, h, v]) => (
+              <tr key={t}><td className="cw-red c">{v.toLocaleString()}</td><td></td><td className="cw-red">Respective Section</td></tr>
             ))}</tbody>
           </table>
         </Box>
@@ -107,8 +105,8 @@ export default function CalculatePage() {
             <thead><tr><th className="c">Views / Wk</th><th className="c">Clicks / Week</th><th></th></tr></thead>
             <tbody>
               <tr>
-                <td><input className="pk-pill" inputMode="numeric" value={A.views === "" ? a.views.toLocaleString() : A.views} onChange={(e) => { setA({ ...A, views: e.target.value }); setDone(false); }} aria-label="Total views per week" /></td>
-                <td><input className="pk-pill" inputMode="numeric" value={A.clicks === "" ? a.clicks.toLocaleString() : A.clicks} onChange={(e) => { setA({ ...A, clicks: e.target.value }); setDone(false); }} aria-label="Total clicks per week" /></td>
+                <td className="c"><b className="cw-red">{a.views.toLocaleString()}</b></td>
+                <td className="c"><b className="pk-grey">{a.clicks.toLocaleString()}</b></td>
                 <td><b>A. SUBMIT <span className="cw-red">My Estimated TOTAL Allotment</span> for ALL Sections</b></td>
               </tr>
               <tr><td className="cw-red c">{B}</td><td className="cw-red c">{B}</td><td><b>B. Advertise for # Weeks</b> <i>Rounded up</i></td></tr>
