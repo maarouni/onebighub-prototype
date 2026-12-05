@@ -137,7 +137,7 @@ export default function CalculatePage() {
           {/* Dec 5 (Cesar Figma, section 6) */}
           <a className="pk-barter pk-barter-plain" href="/advertising/rates#barter">
             <Glyph name="barter" size={22} />
-            <span><b className="cw-red">Optional</b> <b className="cw-blue">Click Here</b> to <b className="cw-red">BARTER</b> in exchange for advertising<br />and/or participation in events hosted by <b>onebig<span className="cw-red">HUB</span></b></span>
+            <span><b className="cw-red">Optional</b>&nbsp;&nbsp;<b className="cw-blue">Click Here</b> to <b className="cw-red">BARTER</b> in exchange for advertising<br />and/or participation in events hosted by <b>onebig<span className="cw-red">HUB</span></b></span>
           </a>
           <div className="pk-note">
             <b className="cw-red">NOTE:</b>
