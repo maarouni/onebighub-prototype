@@ -4984,3 +4984,9 @@ section.pe-box a.pe-connect-head:hover b { text-decoration: underline !important
 .ep-page .cw-two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 @media (max-width: 480px) { .ep-page .cw-two { grid-template-columns: 1fr; } }
 .pk-listing-wrap { display: flex; justify-content: center; background: #dcdcdc; border-radius: 10px; padding: 10px; }
+/* Dec 5 (Cesar, Calculate page): details bar and pager the same size; whole page one step larger */
+.pk-page .pk-details-bar.pk-same, .pk-page .pk-same-pager .pk-pager { min-height: 34px; box-sizing: border-box; padding-top: 3px; padding-bottom: 3px; }
+.pk-page .pk-details-bar.pk-same b, .pk-page .pk-same-pager .pk-pager span, .pk-page .pk-same-pager .pk-pager b { font-size: 16px !important; }
+.pk-page .pk-details-bar.pk-same { margin-top: 6px; margin-bottom: 0; }
+.pk-page .pk-same-pager { margin-top: 6px; }
+body.pg-calc .pk-page { zoom: 1.07; }

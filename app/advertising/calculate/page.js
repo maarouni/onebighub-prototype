@@ -60,6 +60,7 @@ export default function CalculatePage() {
     setDone(true);
   }
 
+  useEffect(() => { document.body.classList.add("pg-calc"); return () => document.body.classList.remove("pg-calc"); }, []);
   return (
     <AdPage title={<>Achieve&nbsp;&nbsp;<i className="pb-sub">Calculate Ad Cost</i></>} icon="calculate" typeIcon="calculate">
       <div className="cw-page pk-page">
@@ -79,8 +80,9 @@ export default function CalculatePage() {
             <span className="pk-listing-side"><Glyph name={TYPE_GLYPH[l.type] || "idxProduct"} size={30} /><small>Posted / Revised {shortYmd(l.posted)}</small></span>
           </a></div>
         ) : <p className="cw-muted">Loading listings…</p>}
-        <PagerRow i={Math.min(i, Math.max(0, list.length - 1))} n={list.length} onGo={setI} word="" />
-        <div className="cw-bar pk-bar-white pk-details-bar"><b>Premier Listing Details</b><span className="cw-bar-right"><CollapseArrow open={detOpen} onClick={() => setDetOpen((o) => !o)} label="Premier Listing Details" /></span></div>
+        {/* Dec 5 (Cesar): Premier Listing Details above the ## of ## pager; both boxes the same size */}
+        <div className="cw-bar pk-bar-white pk-details-bar pk-same"><b>Premier Listing Details</b><span className="cw-bar-right"><CollapseArrow open={detOpen} onClick={() => setDetOpen((o) => !o)} label="Premier Listing Details" /></span></div>
+        <div className="pk-same-pager"><PagerRow i={Math.min(i, Math.max(0, list.length - 1))} n={list.length} onGo={setI} word="" /></div>
 
         <Box n={2}>
           <div className="pk-dates">
@@ -89,11 +91,11 @@ export default function CalculatePage() {
             <span><b>SUBMIT Start and End Dates to Advertise</b><br /><i>If applicable, edit these automatically-submitted dates</i></span>
           </div>
           <table className="pk-calc">
-            <thead><tr><th style={{ textAlign: "right" }}>Views/Wk</th><th>Clicks / Week</th><th>Sections <i>if applicable</i></th></tr></thead>
+            <thead><tr><th style={{ textAlign: "right" }}>Views/Wk</th><th>Clicks / Week</th><th>Sections</th></tr></thead>
             <tbody>{SECTIONS.map(([t, h, v, c], k) => (
               <tr key={t} className={sel[k] ? "" : "off"}>
                 <td className="cw-red" style={{ textAlign: "right" }}>{v.toLocaleString()}</td><td></td>
-                <td><span className="pk-sec-dot" aria-hidden="true" /><span>{t}</span>{h && <i>{h}</i>}</td>
+                <td><span>{t}</span>{h && <i>{h}</i>}</td>
               </tr>
             ))}</tbody>
           </table>
