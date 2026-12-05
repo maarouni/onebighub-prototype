@@ -78,7 +78,7 @@ export default function PostJobPage() {
         <form className="job-form" onSubmit={submit}>
           <label className={`ed-field wide ${errors.title ? "has-error" : ""}`}>
             <span className="ed-label">Position Title <em>Required</em></span>
-            <input type="text" value={f.title} onChange={(e) => set("title", e.target.value)} />
+            <input type="text" maxLength={60} value={f.title} onChange={(e) => set("title", e.target.value)} />
             {errors.title && <span className="ed-error">{errors.title}</span>}
           </label>
 

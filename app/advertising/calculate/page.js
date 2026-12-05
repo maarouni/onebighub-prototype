@@ -74,7 +74,7 @@ export default function CalculatePage() {
         {/* Dec 5 (Cesar Figma): no › arrow, no gray band; select radio in a column at the right of the card */}
         {l ? (
           <div className="pk-listing-wrap"><a className="pk-listing" href="/listings">
-            <span><b>{l.type} • {l.name}</b><i>{l.description}</i><b>{l.offeredBy}</b>
+            <span className="pk-lines"><b title={`${l.type} • ${l.name}`}>{l.type} • {l.name}</b><i title={l.description}>{l.description}</i><b>{l.offeredBy}</b>
               <span>{[(l.delivery || []).join(" / "), l.categories?.join(", "), l.industry].filter(Boolean).join(" • ")}</span>
               <span>{l.city}, {l.state || "CA"}</span>
               <span>{costLabel(l)} • Expires {shortYmd(l.expires)}</span></span>

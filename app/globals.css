@@ -5020,3 +5020,13 @@ body.pg-calc .pk-page { zoom: 1.07; }
 .pk-last .pk-note ul { gap: 4px; }
 .pk-page .pk-calc .pk-sec-col { padding-left: 14px; }
 .pk-page input[type="radio"]:checked { background: var(--cg-red) !important; border-color: var(--cg-red) !important; }
+
+/* Dec 5 (Cesar): ONE global size for pager arrows (‹ 1 of 13 ›) on every page = the
+   collapse arrow in the "Listing Details" bar. The page-title bar arrows (.pb-nav) are excluded. */
+:not(.pb-nav) > img.glyph-fig[src$="/icons/fig/prev.png"], :not(.pb-nav) > img.glyph-fig[src$="/icons/fig/next.png"] { width: 15px !important; height: 15px !important; }
+@media (pointer: coarse) { :not(.pb-nav) > img.glyph-fig[src$="/icons/fig/prev.png"], :not(.pb-nav) > img.glyph-fig[src$="/icons/fig/next.png"] { width: 26px !important; height: 26px !important; } }
+
+/* Dec 5 (Cesar): listing card guard rails — wider card, each line on one line, long text ends in … */
+.pk-listing { width: min(100%, 720px) !important; }
+.pk-listing .pk-lines { min-width: 0; flex: 1; }
+.pk-listing .pk-lines > * { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; max-width: 100%; }

@@ -368,7 +368,7 @@ export default function SubmitEvent() {
 
           <Pill><b>Submit Minimal Listing</b> <i>ex. Regular Listing (Free)</i></Pill>
           <Field label="Event Title" required error={errors.title} wide>
-            <input type="text" maxLength={140} value={f.title} onChange={(e) => set("title", e.target.value)} placeholder="Submit Here" />
+            <input type="text" maxLength={60} value={f.title} onChange={(e) => set("title", e.target.value)} placeholder="Submit Here" />
           </Field>
           <div className="em-two">
             <div className={`ed-field ${errors.date ? "has-error" : ""}`}>
@@ -416,7 +416,7 @@ export default function SubmitEvent() {
 
           <Pill><b>Submit Complete Listing</b></Pill>
           <Field label="Tagline or One-Line Description" wide>
-            <input type="text" maxLength={140} value={f.tagline} onChange={(e) => set("tagline", e.target.value)} placeholder="Submit Here" />
+            <input type="text" maxLength={80} value={f.tagline} onChange={(e) => set("tagline", e.target.value)} placeholder="Submit Here" />
           </Field>
           {f.type !== "Online" && (
             <>
