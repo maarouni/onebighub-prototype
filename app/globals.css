@@ -5019,3 +5019,4 @@ body.pg-calc .pk-page { zoom: 1.07; }
 .pk-last .pk-barter-plain { gap: 8px; }
 .pk-last .pk-note ul { gap: 4px; }
 .pk-page .pk-calc .pk-sec-col { padding-left: 14px; }
+.pk-page input[type="radio"]:checked { background: var(--cg-red) !important; border-color: var(--cg-red) !important; }
