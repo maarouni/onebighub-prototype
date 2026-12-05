@@ -4990,3 +4990,8 @@ section.pe-box a.pe-connect-head:hover b { text-decoration: underline !important
 .pk-page .pk-details-bar.pk-same { margin-top: 6px; margin-bottom: 0; }
 .pk-page .pk-same-pager { margin-top: 6px; }
 body.pg-calc .pk-page { zoom: 1.07; }
+/* Dec 5 (Cesar, Calculate): box 2 and 3 columns line up, centered under their headers */
+.pk-page .pk-calc th.c, .pk-page .pk-calc td.c { text-align: center; }
+.pk-page .pk-calc td:nth-child(-n+2), .pk-page .pk-calc th:nth-child(-n+2) { width: 110px; padding-right: 8px; }
+.pk-page .pk-abcd .pk-pill { width: 96px; text-align: center; }
+.pk-page .pk-abcd td:nth-child(-n+2) { text-align: center; }

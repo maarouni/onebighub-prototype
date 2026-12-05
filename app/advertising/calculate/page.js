@@ -91,10 +91,10 @@ export default function CalculatePage() {
             <span><b>SUBMIT Start and End Dates to Advertise</b><br /><i>If applicable, edit these automatically-submitted dates</i></span>
           </div>
           <table className="pk-calc">
-            <thead><tr><th style={{ textAlign: "right" }}>Views/Wk</th><th>Clicks / Week</th><th>Sections</th></tr></thead>
+            <thead><tr><th className="c">Views / Wk</th><th className="c">Clicks / Week</th><th>Sections</th></tr></thead>
             <tbody>{SECTIONS.map(([t, h, v, c], k) => (
               <tr key={t} className={sel[k] ? "" : "off"}>
-                <td className="cw-red" style={{ textAlign: "right" }}>{v.toLocaleString()}</td><td></td>
+                <td className="cw-red c">{v.toLocaleString()}</td><td></td>
                 <td><span>{t}</span>{h && <i>{h}</i>}</td>
               </tr>
             ))}</tbody>
@@ -103,15 +103,17 @@ export default function CalculatePage() {
 
         <Box n={3}>
           <table className="pk-calc pk-abcd">
+            {/* Dec 5 (Cesar): same Views / Wk · Clicks / Week columns as box 2 */}
+            <thead><tr><th className="c">Views / Wk</th><th className="c">Clicks / Week</th><th></th></tr></thead>
             <tbody>
               <tr>
                 <td><input className="pk-pill" inputMode="numeric" value={A.views === "" ? a.views.toLocaleString() : A.views} onChange={(e) => { setA({ ...A, views: e.target.value }); setDone(false); }} aria-label="Total views per week" /></td>
                 <td><input className="pk-pill" inputMode="numeric" value={A.clicks === "" ? a.clicks.toLocaleString() : A.clicks} onChange={(e) => { setA({ ...A, clicks: e.target.value }); setDone(false); }} aria-label="Total clicks per week" /></td>
-                <td><b>A. SUBMIT <span className="cw-red">My Estimated TOTAL Allotment</span> for ALL Locations</b></td>
+                <td><b>A. SUBMIT <span className="cw-red">My Estimated TOTAL Allotment</span> for ALL Sections</b></td>
               </tr>
               <tr><td className="cw-red c">{B}</td><td className="cw-red c">{B}</td><td><b>B. Advertise for # Weeks</b> <i>Rounded up</i></td></tr>
-              <tr><td>$ <b className="cw-red">{C.views}</b></td><td>$ <b className="cw-red">{C.clicks.toFixed(2)}</b></td><td><b>C. Advertising Rates</b> <i>per View and per Click</i></td></tr>
-              <tr className="pk-d"><td className={format === "views" ? "on" : ""}>{$(D.views)}</td><td className={format === "clicks" ? "on" : ""}>{$(D.clicks)}</td><td><b>D. Total:</b> <i>D = A x B x C</i></td></tr>
+              <tr><td className="c"><b>$</b> <b className="cw-red">{C.views}</b></td><td className="c"><b>$</b> <b className="cw-red">{C.clicks.toFixed(2)}</b></td><td><b>C. Advertising Rates</b> <i>per View and per Click</i></td></tr>
+              <tr className="pk-d"><td className="c"><b>$</b> <b className="cw-red">{$(D.views).replace(/^\$\s?/, "")}</b></td><td className="c"><b>$</b> <b className="cw-red">{$(D.clicks).replace(/^\$\s?/, "")}</b></td><td><b>D. Total:</b> <i>D = A x B x C</i></td></tr>
             </tbody>
           </table>
         </Box>
