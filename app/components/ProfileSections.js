@@ -88,7 +88,7 @@ function CartButton({ picked, kind, label, onDone }) {
 }
 
 // ---- OFFERING ----------------------------------------------------------------
-export function OfferingBlock({ o, all, bog = false, say }) {
+export function OfferingBlock({ o, all, bog = false, say, edit = false }) {
   const [mode, setMode] = useState(bog ? "listings" : "ind");     // ind | biz | org | group | listings
   const [listing, setListing] = useState("Calendar");
   const [refOpen, setRefOpen] = useState(!bog);
@@ -99,22 +99,31 @@ export function OfferingBlock({ o, all, bog = false, say }) {
   const [att, setAtt] = useState("none");
   const [events, setEvents] = useState([]);
   const [listings, setListings] = useState([]);
+  const [q, setQ] = useState("");
+  const [qSent, setQSent] = useState("");
+  const [hideAll, setHideAll] = useState(true);
+  const [viewers, setViewers] = useState([]);
+  const [vq, setVq] = useState("");
   useEffect(() => { fetchEvents().then(setEvents); fetchListings().then(setListings); }, []);
   useEffect(() => { setPage(0); setSel({}); }, [mode, listing]);
 
   const refType = REF_TYPES.find((t) => t[0] === mode);
   const items = useMemo(() => {
-    if (refType) return all.filter((x) => x.id !== o.id && refType[3](x));
+    if (refType) return all.filter((x) => x.id !== o.id && refType[3](x) && (!edit || !qSent || `${x.name} ${x.business || ""}`.toLowerCase().includes(qSent.toLowerCase())));
     if (listing === "Calendar") return events;
     return listings.filter((l) => l.type === listing);
-  }, [refType, all, o.id, listing, events, listings]);
+  }, [refType, all, o.id, listing, events, listings, edit, qSent]);
   const n = Math.max(1, Math.ceil(items.length / PER));
   const shown = items.slice(page * PER, page * PER + PER);
   const tog = (id) => setSel((s) => ({ ...s, [id]: !s[id] }));
   const lt = FIND_TYPES.find((t) => t.id === listing);
 
   return (
-    <SectionBar title="OFFERING" className="vp-off-sec">
+    <SectionBar title="OFFERING" n={edit ? 3 : undefined} hint={edit ? "Edit / Select / Submit one at a time" : undefined} className="vp-off-sec"
+      right={edit ? <span className="ep-off-icons">
+        <button type="button" aria-label="Add" data-tip="ADD New Listing" onClick={() => say(listing === "Calendar" ? "ADD New Listing — or at Find, EDIT My Calendar Event" : "ADD New Listing")}><Glyph name="plusBold" size={16} /></button>
+        <button type="button" aria-label="Delete" data-tip="DELETE Selection(s)" onClick={() => { setSel({}); say("Selection(s) removed from My Offering (prototype)."); }}><Glyph name="delete" size={16} /></button>
+      </span> : null}>
       <div className="vp-off">
         <div className="vp-off-left">
           <div className="cw-box vp-pick">
@@ -170,6 +179,35 @@ export function OfferingBlock({ o, all, bog = false, say }) {
               <div className="vp-digest-bar"><TypeIcon t={lt || {}} /><b>My Custom Digest - {lt?.label}</b> <i>Select all that apply</i></div>
             </>
           )}
+          {edit && refType && (
+            <div className="cw-box vp-search">
+              <b>SEARCH {refType[1].replace(" Profiles", "s")}</b>
+              <div className="ep-search-row">
+                <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Submit Here" />
+                <i className="ep-ex">ex. Submit Claus - Displays several results</i>
+              </div>
+              <button type="button" className="cw-submit pk-center" onClick={() => { setQSent(q); setPage(0); }}>Submit</button>
+            </div>
+          )}
+          {edit && mode === "listings" && (
+            <>
+              <p className="ep-dev"><b className="cw-red">Developer Note:</b> Globally, the first selection is ALWAYS a NEW listing. A user can create a new {lt?.label.toLowerCase()} listing HERE OR at Find, EDIT My {lt?.label} Listings.</p>
+              <div className="cw-box vp-search">
+                <b>Allow Others to VIEW My Custom Digest - {lt?.label}</b>
+                <label className={`pk-opt vp-pick-opt ${hideAll ? "on" : ""}`}><input type="checkbox" checked={hideAll} onChange={() => setHideAll((v) => !v)} /><span>Hide My {lt?.label} Digest to ALL</span><i>Default</i></label>
+                <b>OR SEARCH Individuals</b>
+                <input value={vq} onChange={(e) => setVq(e.target.value)} placeholder="Submit Here" />
+                <button type="button" className="cw-submit pk-center" onClick={() => {
+                  const hit = all.find((x) => x.kind?.startsWith("ind") && vq && x.name.toLowerCase().includes(vq.toLowerCase()));
+                  if (hit && !viewers.includes(hit.id)) { setViewers([...viewers, hit.id]); setHideAll(false); }
+                  setVq(""); say(hit ? `${hit.name} can view My Custom Digest` : "No one found — try another name");
+                }}>Submit</button>
+                {viewers.map((id) => { const x = all.find((y) => y.id === id); return x && (
+                  <div key={id} className="ep-viewer"><PersonCard p={{ name: x.name, title: x.title, business: x.business, phone: x.phone, email: x.email, city: `${x.city}, ${x.state}` }} />
+                    <button type="button" aria-label={`Remove ${x.name}`} onClick={() => setViewers(viewers.filter((v) => v !== id))}><Glyph name="delete" size={15} /></button></div>); })}
+              </div>
+            </>
+          )}
           {shown.length === 0 && <p className="nt-hint">Nothing listed here yet.</p>}
           {refType && shown.map((x, i) => (
             <div key={x.id} className="vp-ref">
@@ -184,7 +222,9 @@ export function OfferingBlock({ o, all, bog = false, say }) {
           )}
           {refType && <PagerRow i={page} n={n} onGo={(p) => setPage(Math.min(Math.max(0, p), n - 1))} word="" />}
           {mode === "listings" && <PagerRow i={page} n={n} onGo={(p) => setPage(Math.min(Math.max(0, p), n - 1))} />}
-          <CartButton picked={items.filter((x) => sel[x.id])} kind={mode === "listings" && listing === "Calendar" ? "events" : "notifications"} onDone={say} />
+          {edit
+            ? <button type="button" className="cw-submit pk-center" onClick={() => say(`${Object.values(sel).filter(Boolean).length} selection(s) saved to My Offering (prototype).`)}>Submit</button>
+            : <CartButton picked={items.filter((x) => sel[x.id])} kind={mode === "listings" && listing === "Calendar" ? "events" : "notifications"} onDone={say} />}
         </div>
       </div>
     </SectionBar>
