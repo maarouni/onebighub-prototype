@@ -192,6 +192,18 @@ const FIG_WIDE = { expo: true };   // 2:1 photo, not square
 export const ICON_LABEL = Object.fromEntries(LEGEND.flatMap((g) => g.items.map(([k, l]) => [k, l])));
 
 export function Glyph({ name, size = 18, strokeWidth = 1.8, className = "" }) {
+  // Dec 5 (Cesar): every pager arrow (‹ 1 of 13 ›) is drawn exactly like the collapse
+  // arrow in the "Listing Details" bar — same circle, same chevron. The big page-title
+  // bar arrows (size 28+) keep their own image.
+  if ((name === "pagePrev" || name === "pageNext") && size < 28) {
+    return (
+      <span className={`pg-arrow ${className}`} aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={3} strokeLinecap="round" strokeLinejoin="round">
+          <path d={name === "pagePrev" ? "M15 6l-6 6 6 6" : "M9 6l6 6-6 6"} />
+        </svg>
+      </span>
+    );
+  }
   if (FIG[name]) {
     return (
       <img className={`glyph glyph-fig ${className}`} src={`/icons/fig/${FIG[name]}.png`} alt=""

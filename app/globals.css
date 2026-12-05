@@ -5030,3 +5030,9 @@ body.pg-calc .pk-page { zoom: 1.07; }
 .pk-listing { width: min(100%, 720px) !important; }
 .pk-listing .pk-lines { min-width: 0; flex: 1; }
 .pk-listing .pk-lines > * { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; max-width: 100%; }
+/* Dec 5 (Cesar): pager arrows = the .fp-arrow collapse arrow (same final sizes as .fp-arrow above) */
+.pg-arrow { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; width: 15px; height: 15px; border-radius: 50%; border: 1px solid var(--ink); background: #fff; color: var(--ink); box-sizing: border-box; }
+.pg-arrow svg { width: 11px; height: 11px; stroke-width: 1.6; }
+@media (pointer: coarse) { .pg-arrow { width: 26px; height: 26px; } .pg-arrow svg { width: 18px; height: 18px; } }
+button:disabled .pg-arrow, [aria-disabled="true"] .pg-arrow, .is-off .pg-arrow { opacity: .4; }
+button:not(:disabled):hover .pg-arrow { background: var(--cg-yellow); }
