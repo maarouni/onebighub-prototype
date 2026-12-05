@@ -130,7 +130,7 @@ export default function CalculatePage() {
         <Box n={5}>
           <b>Total Advertising Cost for this Premier Listing</b>
           <span>SUBMIT the corresponding payment (<b>D</b>):</span>
-          <span className="pk-gold">{$(D[format])}</span>
+          <span className="pk-gold"><b className="pk-dollar">$</b> {$(D[format]).replace(/^\$\s?/, "")}</span>
         </Box>
 
         <Box className="pk-last">

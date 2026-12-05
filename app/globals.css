@@ -4995,3 +4995,4 @@ body.pg-calc .pk-page { zoom: 1.07; }
 .pk-page .pk-calc td:nth-child(-n+2), .pk-page .pk-calc th:nth-child(-n+2) { width: 110px; padding-right: 8px; }
 .pk-page .pk-abcd .pk-pill { width: 96px; text-align: center; }
 .pk-page .pk-abcd td:nth-child(-n+2) { text-align: center; }
+.pk-page .pk-gold .pk-dollar { color: #111; font-weight: 800; }
