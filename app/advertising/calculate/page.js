@@ -41,6 +41,7 @@ export default function CalculatePage() {
   const [format, setFormat] = useState("views");
   const [done, setDone] = useState(false);
   const [detOpen, setDetOpen] = useState(false);
+  const [picked, setPicked] = useState(null);
 
   useEffect(() => { fetchListings().then(setList); setStart(plus(0)); setEnd(plus(14)); }, []);
   const l = list[Math.min(i, Math.max(0, list.length - 1))];
@@ -78,7 +79,7 @@ export default function CalculatePage() {
               <span>{l.city}, {l.state || "CA"}</span>
               <span>{costLabel(l)} • Expires {shortYmd(l.expires)}</span></span>
             <span className="pk-listing-side"><Glyph name={TYPE_GLYPH[l.type] || "idxProduct"} size={30} /><small>Posted / Revised {shortYmd(l.posted)}</small></span>
-          </a><label className="pk-listing-sel" aria-label="Select this listing"><input type="radio" checked readOnly /></label></div>
+          </a><label className="pk-listing-sel" aria-label="Select this listing"><input type="radio" name="pk-listing" checked={picked === l.id} onChange={() => setPicked(l.id)} /></label></div>
         ) : <p className="cw-muted">Loading listings…</p>}
         {/* Dec 5 (Cesar): Premier Listing Details above the ## of ## pager; both boxes the same size */}
         <div className="cw-bar pk-bar-white pk-details-bar pk-same"><b>Listing Details</b><span className="cw-bar-right"><CollapseArrow open={detOpen} onClick={() => setDetOpen((o) => !o)} label="Listing Details" /></span></div>
@@ -133,12 +134,16 @@ export default function CalculatePage() {
 
         <Box className="pk-last">
           <CartBar n={6} onClick={addCart} done={done} disabled={!l}>ADD Listing to My Shopping Cart</CartBar>
-          <BarterOption />
+          {/* Dec 5 (Cesar Figma, section 6) */}
+          <a className="pk-barter pk-barter-plain" href="/advertising/rates#barter">
+            <Glyph name="barter" size={22} />
+            <span><b>Optional</b> <b className="cw-blue">Click Here</b> to <b className="cw-red">BARTER</b> in exchange for advertising<br />and/or participation in events hosted by <b>onebig<span className="cw-red">HUB</span></b></span>
+          </a>
           <div className="pk-note">
             <b className="cw-red">NOTE:</b>
             <ul>
-              <li>Your Premier Listing is displayed until it expires <b className="cw-red">OR</b> its {format === "views" ? "views" : "clicks"} per week allotment is depleted.<br />It will then be automatically converted into a Regular listing.<br />Any remaining budget will be retained in your account.</li>
-              <li>Your advertising rates are locked when you submit payment.<br />Advertising rates are subject to change without notice. Rates do not include credit card fees.</li>
+              <li>Your Premier Listing is displayed until it expires <b className="cw-red">OR</b> its clicks per week allotment is depleted<br />It will then be automatically converted into a Regular listing<br />Any remaining budget will be retained in your account</li>
+              <li>Your advertising rates are locked when you submit payment<br />Advertising rates are subject to change without notice.&nbsp; Rates do not include credit card fees.</li>
               <li>To be fair and transparent, clicks and views are <b className="cw-red">NOT COUNTED</b><br />towards Premier Listings advertised as a BARTER (<Glyph name="barter" size={13} />)</li>
             </ul>
           </div>

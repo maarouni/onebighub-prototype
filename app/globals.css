@@ -5005,3 +5005,8 @@ body.pg-calc .pk-page { zoom: 1.07; }
 .pk-listing-wrap { background: none !important; padding: 0 !important; gap: 0; align-items: stretch; }
 .pk-listing-sel { display: flex; align-items: center; justify-content: center; width: 26px; background: #ececec; border: 1px solid #e8dc95; border-left: 0; }
 .pk-listing-sel input { width: 14px; height: 14px; margin: 0; accent-color: var(--cg-red); }
+/* Dec 5 (Cesar): burgundy radios on the Calculate page (drawn, so no browser tint) */
+.pk-page input[type="radio"] { appearance: none; -webkit-appearance: none; width: 13px; height: 13px; border: 1.5px solid var(--cg-red); border-radius: 50%; background: #fff; display: inline-block; position: relative; cursor: pointer; flex: 0 0 auto; }
+.pk-page input[type="radio"]:checked { background: radial-gradient(circle, var(--cg-red) 0 45%, #fff 50%); }
+.pk-page .pk-opt:not(.on) input[type="radio"] { border-color: var(--cg-blue); }
+.pk-barter.pk-barter-plain { border: 0; padding: 4px 0; max-width: none; }
