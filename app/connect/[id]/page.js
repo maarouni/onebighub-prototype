@@ -14,6 +14,8 @@ import { HostAvatar } from "../../components/EventVisuals";
 import { Glyph } from "../../components/Icons";
 import { PagerRow } from "../../components/PromoKit";
 import { fetchOrgs, readMembership, writeMembership, fmtMembers, rosterVisible } from "../../lib/organizations";
+import { OfferingBlock, SeekingBlock, NetworkBlock } from "../../components/ProfileSections";
+import { PersonCard, PitchCard } from "../../components/ConnectKit";
 
 // Nov 19 (Cesar's Figma Rev 261119, "Connect View Profiles"): one page for
 // Individual and Biz / Org / Group profiles — Profile Details row + pager,
@@ -79,71 +81,64 @@ export default function ViewProfile() {
 
   return (
     <PageTemplate section="connections" legend={false} activeAction="view"
-      title={<>Connect&nbsp;&nbsp;<i className="pb-sub">View Profiles</i></>}
-      intro={<><strong className="cw-red">Get Connected !</strong> <i>Offer before you receive&nbsp;&nbsp;•&nbsp;&nbsp;A little courtesy goes a long way !</i></>}>
+      title={<>Connect&nbsp;&nbsp;<i className="pb-sub">View Profiles</i></>}>
       <div className="cw-page vp-page">
-        <SectionBar title="Profile Details" hint={ind ? "Individual" : "Biz / Org / Group"}>
-          <ListingTable rows={[profileRow(o, { selected: false, onToggle: () => {} })]} />
+        {/* Dec 5 (Cesar, View Profiles 1 of 4): "Profile Individual" — the same profile shown as a
+            Regular Listing (Free) and a Premier Listing (Advertisement), then the ## of ## pager */}
+        <SectionBar title="Profile" hint={ind ? "Individual" : "Biz / Org / Group"}>
+          <div className="vp-listing"><i>Regular Listing<br />(Free)</i>
+            <ListingTable rows={[profileRow({ ...o, premier: false }, { id: `${o.id}-r`, selected: false, onToggle: () => {} })]} /></div>
+          <div className="vp-listing"><i>Premier Listing<br />(Advertisement)</i>
+            <ListingTable rows={[profileRow({ ...o, premier: true }, { id: `${o.id}-p`, selected: false, onToggle: () => {} })]} /></div>
           <PagerRow i={idx} n={all.length} onGo={go} word="" />
         </SectionBar>
 
-        <div className="vp-top">
-          <div className="cw-box vp-pic">{ind ? <HostAvatar name={o.name} size={72} /> : <span className="vp-logo">Logo</span>}</div>
+        <div className="cw-two">
+          <PersonCard p={{ name: o.name, title: o.title, business: ind ? o.business : o.tagline, phone: o.phone, email: o.email, city: `${o.city}, ${o.state}` }} />
+          <PitchCard p={{ pitchTitle: o.pitchTitle, pitch: o.pitch }} placeholder />
+        </div>
+
+        <div className="vp-top vp-top3">
+          <div className="cw-box">
+            <b>My Follow-Up Status</b> <span className="cw-red">{FOLLOW.find((f) => f[0] === follow)?.[1]}</span>
+            <i className="vp-hint"><b>OR</b> Select one</i>
+            {FOLLOW.map(([v, l, h]) => (
+              <label key={v} className={`pk-opt ${follow === v ? "on" : ""}`}>
+                <input type="radio" name="vp-follow" checked={follow === v} onChange={() => pickFollow(v)} />
+                <span>{v === "05" ? <>05 <b className="cw-hot">HOT !</b></> : l}</span><i>{h}</i>
+              </label>
+            ))}
+          </div>
+          <div className="cw-box">
+            <b>My Relationship</b> <span className="cw-red">{rel.length ? rel.map((r) => RELS.find((x) => x[0] === r)?.[1]).join(", ") : "Selection(s) 1-3"}</span>
+            <i className="vp-hint"><b>OR</b> Select up to 3</i>
+            {RELS.map(([v, l]) => (
+              <label key={v} className={`pk-opt ${(v === "none" ? !rel.length : rel.includes(v)) ? "on" : ""}`}>
+                <input type="checkbox" checked={v === "none" ? !rel.length : rel.includes(v)} onChange={() => togRel(v)} />
+                <span>{l}</span>
+              </label>
+            ))}
+          </div>
           <div className="cw-box vp-qr">
             {qr ? <img src={qr} alt={`QR code for ${o.name}`} /> : <span>QR</span>}
-            <span><b>QR Connected</b><br /><i>Add to My Connect</i></span>
+            <span className="vp-qr-cap"><a href="/connect-with-me">Add to My Connections</a> <b>OR</b> <b className="cw-red">Connected</b></span>
           </div>
-          <div className="vp-status">
-            <div className="cw-box">
-              <b>My Follow-Up Status</b> <span className="cw-red">{FOLLOW.find((f) => f[0] === follow)?.[1]}</span>
-              <i className="vp-hint"><b>OR</b> Select one</i>
-              {FOLLOW.map(([v, l, h]) => (
-                <label key={v} className={`pk-opt ${follow === v ? "on" : ""}`}>
-                  <input type="radio" name="vp-follow" checked={follow === v} onChange={() => pickFollow(v)} />
-                  <span>{v === "05" ? <>05 <b className="cw-hot">HOT !</b></> : l}</span><i>{h}</i>
-                </label>
-              ))}
-            </div>
-            <div className="cw-box">
-              <b>My Relationship</b> <span className="cw-red">{rel.length ? rel.map((r) => RELS.find((x) => x[0] === r)?.[1]).join(", ") : "Selection"}</span>
-              <i className="vp-hint"><b>OR</b> Select up to 3</i>
-              {RELS.map(([v, l]) => (
-                <label key={v} className={`pk-opt ${(v === "none" ? !rel.length : rel.includes(v)) ? "on" : ""}`}>
-                  <input type="checkbox" checked={v === "none" ? !rel.length : rel.includes(v)} onChange={() => togRel(v)} />
-                  <span>{l}</span>
-                </label>
-              ))}
-            </div>
-            {!ind && <div className="cw-box"><OrgStatusPicker value={status} onChange={(s) => { writeMembership(id, s); setStatusState(s); }} /></div>}
-          </div>
+          {!ind && <div className="cw-box"><OrgStatusPicker value={status} onChange={(s) => { writeMembership(id, s); setStatusState(s); }} /></div>}
         </div>
 
-        <div className="vp-two">
-          {ind ? <MiniCard p={{ name: o.name, title: o.title, business: o.business, phone: o.phone, email: o.email, city: `${o.city}, ${o.state}` }} />
-            : <div className="cw-box"><b className="cw-red">Summary / Elevator Pitch</b><p>{o.pitch || o.tagline}</p></div>}
-          {ind && <div className="cw-box"><b className="cw-red">{o.pitchTitle || "Title Elevator Pitch"}</b><p>{o.pitch || "A brief, persuasive summary that takes about 30 to 60 seconds to deliver."}</p></div>}
-        </div>
+        {!ind && <div className="cw-box">
+          <Facts rows={[["Founded", o.founded || "YYYY"], ["# Employees", o.employees ? Number(o.employees).toLocaleString() : ""], ["# Members", o.members ? fmtMembers(o.members) : ""], ["Ad Type", o.premier ? "Premier" : "Regular"], ["Categories", cats], ["Industries", o.industry], ...regionRows]} />
+        </div>}
 
-        <div className="cw-box">
-          <Facts rows={ind
-            ? [["Network Level", "Level 1"], ["Ad Type", o.premier ? "Premier" : "Regular"], ["Categories", cats], ["Industries", o.industry], ...regionRows]
-            : [["Founded", o.founded || "YYYY"], ["# Employees", o.employees ? Number(o.employees).toLocaleString() : ""], ["# Members", o.members ? fmtMembers(o.members) : ""], ["Ad Type", o.premier ? "Premier" : "Regular"], ["Categories", cats], ["Industries", o.industry], ...regionRows]} />
-        </div>
-
-        <SectionBar title="OFFERING" hint="Add selections to My Shopping Cart">
-          <p className="nt-hint">No offerings listed yet — events, products and services this profile posts show here.</p>
-        </SectionBar>
-        {ind && (
-          <SectionBar title="SEEKING">
-            <div className="cw-box"><b>Listing Selection</b><p className="cw-red">{(o.seeking || []).join(", ") || "Selection(s) / Text"}</p></div>
-            <div className="cw-box"><Facts rows={[["Categories", cats], ["Industries", o.industry], ...regionRows]} /></div>
-          </SectionBar>
-        )}
+        <OfferingBlock o={o} all={all} bog={!ind} say={say} />
+        {ind && <SeekingBlock o={o} say={say} facts={<Facts rows={[["Categories", cats], ["Industries", o.industry], ...regionRows]} />} />}
 
         {ind ? (
           <SectionBar title="Bio">
             <div className="cw-box"><b>{o.bioTitle || "Tagline / Title"}</b><p>{o.bioText || o.tagline}</p></div>
             <div className="bio-links">{["Business Card", "Flyer", "Resume", "Cover Letter", "LinkedIn"].map((l) => <span key={l} className="bio-pill off">{l}</span>)}</div>
+            <div className="cw-box"><Facts rows={[["Ad Type", o.premier ? "Premier" : "Regular"], ["Categories", cats], ["Industries", o.industry], ...regionRows,
+              ["Introduced to onebigHUB by", o.introducedBy || "Profile Name"]]} /></div>
           </SectionBar>
         ) : (
           <SectionBar title="About">
@@ -152,10 +147,10 @@ export default function ViewProfile() {
             <div className="bio-links">{["LinkedIn", "Blank 1", "Blank 2", "Blank 3", "Blank 4"].map((l) => <span key={l} className="bio-pill off">{l}</span>)}</div>
           </SectionBar>
         )}
-        {ind && <SectionBar title="Interesting Things About Me"><p>{o.interesting || "—"}</p></SectionBar>}
+        {ind && <SectionBar title="Interesting Things About Me" icon="gem"><div className="cw-box"><p>{o.interesting || "Text"}</p></div></SectionBar>}
 
         <SectionBar title="Affiliations" hint="Businesses / Organizations / Groups">
-          <ListingTable rows={affiliations.map((a) => profileRow(a, { selected: false, onToggle: () => {}, lines: [...profileRow(a).lines, <i key="p" className="vp-hint">My Position / Title • Since MM/DD/YY</i>] }))} />
+          <ListingTable rows={affiliations.map((a) => profileRow(a, { selected: false, onToggle: () => {}, lines: [...profileRow(a).lines, <i key="p" className="vp-hint">My Position / Title{a.kind === "biz" ? "" : " • Member Status"} • Since MM/DD/YY</i>] }))} />
         </SectionBar>
 
         <SectionBar title="Gallery">
@@ -176,18 +171,7 @@ export default function ViewProfile() {
           </>
         )}
 
-        {ind && (
-          <SectionBar title="My Network" right={<span className="cw-bar-link">Display Filters</span>}>
-            <table className="vp-net">
-              <tbody>
-                {[["My Introductions", "Level 1 - Signed up directly with my QR Code OR on my profile"], ["My Connect", "Level 1"], ["My Connect", "Level 2"], ["My Connect", "Level 3"], ["Users Near Me", "Geo-locations must be enabled"], ["My Network", "Levels 1 - 3 My Introductions + My Connect"], ["onebigHUB", "All Levels"]].map(([a, b], i) => (
-                  <tr key={i}><td className="cw-red">###,###</td><td><b>{a}</b></td><td><i>{b}</i></td></tr>
-                ))}
-              </tbody>
-            </table>
-            <p className="nt-hint">Counts and the network graph fill in once there&rsquo;s a shared database with real users.</p>
-          </SectionBar>
-        )}
+        {ind && <NetworkBlock o={o} all={all} />}
 
         <SectionBar title="Send a Message" hint={ind ? "" : "Contacts, Leadership, Staff"}>
           <div className="cw-box">
