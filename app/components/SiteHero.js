@@ -33,9 +33,15 @@ const CAL_ROW = [
 const CONN_ROW = [
   // Nov 19 (Cesar, "Connect Headers"): white Connect with Me !, line icons, "My Digest  Connections"
   // Nov 20 (Cesar, mobile Figma): 2 x 2 — Connect with Me ! | My Digest / Introductions | EDIT My Profiles, larger text
+  // Dec 5 (Cesar, Connect Profiles): two rows —
+  //   Connect with Me ! | Introductions / 3-Way Referrals
+  //   EDIT My CRM | EDIT My Digest | EDIT My Profiles
   { key: "connect", label: "Connect with Me !", href: "/connect-with-me", icon: "figConnect", connect: true },
-  { key: "digest", label: <>My Digest&nbsp;&nbsp;<i className="hsub-it">Connections</i></>, href: "/connect/digest", icon: "nodeGraph" },
-  { key: "introductions", label: "Introductions", href: "/referrals", icon: "idxIntro" },
+  { key: "introductions", label: "Introductions / 3-Way Referrals", href: "/referrals", icon: "idxIntro" },
+];
+const CONN_ROW2 = [
+  { key: "crm", label: "EDIT My CRM", href: "/dashboards", icon: "contactCard" },
+  { key: "digest", label: "EDIT My Digest", href: "/connect/digest", icon: "nodeGraph" },
   { key: "edit", label: "EDIT My Profiles", href: "/profile", icon: "figEditProfile" },
 ];
 
@@ -318,6 +324,7 @@ function rowsFor(section, action, path, query) {
     case "connections": {
       const on = section === "introductions" ? "introductions" : action;
       rows.push(<SubRow key="conn" items={CONN_ROW} on={on} cols={2} variant="hsub-conn2" />);
+      rows.push(<SubRow key="conn2" items={CONN_ROW2} on={on} cols={3} variant="hsub-conn2 hsub-conn3" />);
       if (section === "introductions") {
         // Nov 15 (Rev 261115): no A–E row — the steps list sits in the page.
         line = lineKey("introductions");
@@ -326,7 +333,7 @@ function rowsFor(section, action, path, query) {
       } else {
         if (action === "details") rows.push(<SubRow key="prof" items={PROFILE_ROW} on={query.type} variant="hsub-gold" />);
         // Nov 20 10:23 AM (Cesar): Connect Profiles drops its "Get Connected ! Select filters …" line
-        if (action === "digest") line = lineKey("connections", "digest");
+        // Dec 5 (Cesar, Connect Profiles): the Digest's "Get Connected !" line is replaced by the step bar
       }
       break;
     }

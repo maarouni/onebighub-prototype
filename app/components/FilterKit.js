@@ -33,7 +33,7 @@ export function useFiltersHidden() {
   return useSyncExternalStore((cb) => { hideSubs.add(cb); return () => hideSubs.delete(cb); }, () => filtersHidden, () => false);
 }
 
-export function FilterShell({ onHide, onClear, onDisplay, footer, children, compact }) {
+export function FilterShell({ onHide, onClear, onDisplay, footer, children, compact, stepOnBar }) {
   useEffect(() => () => setFiltersHidden(false), []);
   onHide = onHide || (() => setFiltersHidden(true));
   return (
@@ -52,12 +52,14 @@ export function FilterShell({ onHide, onClear, onDisplay, footer, children, comp
         </div>
       ) : (
       <div className="fp-bar">
+        {/* Dec 5 (Cesar, Connect Profiles): "(1) Filters … Hide"; the pill below loses its number */}
+        {stepOnBar && <span className="step-badge" aria-hidden="true">1</span>}
         <span className="fp-title"><b>Filters</b></span>
         {onHide && <button type="button" className="fp-hide" data-tip="Hide filters" onClick={onHide}>Hide</button>}
       </div>
       )}
       {!compact && <div className="fp-step-pill">
-        <span className="step-badge" aria-hidden="true">1</span>
+        {!stepOnBar && <span className="step-badge" aria-hidden="true">1</span>}
         <em>Select all that apply</em>
         <button type="button" className="fp-clear-x" data-tip="Clear All" aria-label="Clear all filters" onClick={onClear}>
           <svg width="25" height="25" viewBox="0 0 30 30" aria-hidden="true" fill="none" stroke="#111" strokeWidth="1.6" strokeLinejoin="round">

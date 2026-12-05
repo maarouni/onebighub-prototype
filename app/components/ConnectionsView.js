@@ -175,11 +175,18 @@ function Inner({ digest }) {
         typeIcon={digest ? "connections" : undefined}
         legend={false}
         activeAction={digest ? "digest" : viewing ? "details" : null}
-        spacer
-        intro={digest
-          ? <><strong>Get Connected!</strong> Select filters to curate listings &bull; Assign <strong>My Membership Status</strong> for each org / group</>
-          : <><strong>Get Connected!</strong> Select filters to curate organizations, and ADD them to <strong>My Connections Digest</strong>. What is your cost of acquisition of a new member? Manage and promote your organization here!</>}
       />
+
+      {/* Dec 5 (Cesar, Connect Profiles): step bar + "OR" replace the "Get Connected!" box */}
+      <div className="page conn-step-wrap">
+        <div className="conn-stepbar">
+          <span className="step-badge" aria-hidden="true">{digest ? 3 : 2}</span>
+          <b>{digest ? <>Connect&nbsp;&nbsp;My Digest</> : "Connect"}</b>
+          <em>Select all that apply</em>
+          <button type="button" className="conn-stepbar-right" onClick={() => { setShowFilters(true); document.querySelector(".filter-panel")?.scrollIntoView({ block: "start", behavior: "smooth" }); }}>Display Filters</button>
+        </div>
+        <div className="conn-or">OR</div>
+      </div>
 
       <div className={`page browse-page ${showFilters ? "" : "filters-hidden"}`}>
         <div className="layout-with-sidebar">
@@ -207,12 +214,12 @@ function Inner({ digest }) {
             <ListingTable rows={pageItems.map((o) => profileRow(o, {
               selected: !!selected[o.id],
               onToggle: () => toggle(o.id),
-              status: digest ? <OrgStatusPicker value={membership[o.id] || ""} onChange={(st) => setStatus(o.id, st)} compact /> : null,
+              // Dec 5 (Cesar): no Status column on the Digest rows
             }))} />
 
             <Pager page={safePage} totalPages={totalPages} onGo={(p) => setPage(Math.min(Math.max(1, p), totalPages))} />
 
-            <NextStep step={digest ? 4 : 3} options={nextOptions} />
+            <NextStep step={4} options={nextOptions} />
           </div>
         </div>
       </div>

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { FilterShell, Box, Sub, Option, CheckList, DateBox, GroupedBox, DigestBox, RegionBoxes, BothBox, RefIcon, AdTypesBox } from "./FilterKit";
+import { FilterShell, Box, Sub, Option, CheckList, DateBox, GroupedBox, DigestBox, RegionBoxes, BothBox, RefIcon, AdTypesBox, GroupHead } from "./FilterKit";
 import {
   DATE_POSTED_OPTIONS, REFERRAL_OPTIONS, CONNECTION_TYPES, AD_TYPES, SEEKING_EMPLOYMENT, CONN_LEVELS, CONN_COMP, MEMBER_OPTIONS, DUES_OPTIONS, MEMBERSHIP_STATUSES,
   CATEGORY_GROUPS, INDUSTRIES, REGION_GROUPS, EMPTY_ORG_FILTERS, countOrgsFor,
@@ -31,6 +31,8 @@ export default function OrgFilterPanel({ items, filters, setFilters, ctx, onHide
   const [levels, setLevels] = useState([]);
   const [empMode, setEmpMode] = useState("none");
   const [emps, setEmps] = useState("none");
+  const [empOpen, setEmpOpen] = useState(false);
+  const [memOpen, setMemOpen] = useState(false);
   const tog = (list, set) => (v) => set(list.includes(v) ? list.filter((x) => x !== v) : [...list, v]);
   const savePill = digest && (
     <button type="button" className="fp-submit-pill fp-set-pill" onClick={onSaveSet} disabled={setName === "none"}
@@ -40,10 +42,10 @@ export default function OrgFilterPanel({ items, filters, setFilters, ctx, onHide
     </button>
   );
   return (
-    <FilterShell onHide={onHide} onClear={() => setFilters(EMPTY_ORG_FILTERS)}>
+    <FilterShell stepOnBar onHide={onHide} onClear={() => setFilters(EMPTY_ORG_FILTERS)}>
       {digest && (
         <Box title="Sets" hint="Select one">
-          <Option type="radio" name="org-filter-set" checked={setName === "none"} onChange={() => onPickSet("none")} label="No Filters" def />
+          <Option type="radio" name="org-filter-set" checked={setName === "none"} onChange={() => onPickSet("none")} label="No Filter Sets" def />
           {["A", "B", "C"].map((n) => (
             <div key={n} className="fp-set-row">
               <Option type="radio" name="org-filter-set" checked={setName === n} onChange={() => onPickSet(n)}
@@ -93,25 +95,35 @@ export default function OrgFilterPanel({ items, filters, setFilters, ctx, onHide
         </>
       )}
       <BothBox title="Offering $ Referrals" icon={<RefIcon />} field="referral" options={REFERRAL_OPTIONS} {...kit} />
-      <Box title="Employment" hint="Select one, if applicable">
-        {[["none", "No Response"], ["offering", "Offering"], ["seeking", "Seeking"]].map(([id, label]) => (
-          <Option key={id} type="radio" name="org-emp-mode" checked={empMode === id} onChange={() => setEmpMode(id)} label={label} def={id === "none"} />
-        ))}
-      </Box>
-      <Box title="Employment">
-        <CheckList field="seeking" options={SEEKING_EMPLOYMENT} {...kit} allLabel="No Response" />
-        <Sub title="Employment Level"><CheckList field="level" options={CONN_LEVELS} {...kit} allLabel="No Response" /></Sub>
-        <Sub title="Minimum Compensation"><CheckList field="comp" options={CONN_COMP} {...kit} allLabel="No Response" /></Sub>
-      </Box>
+      {/* Dec 5 (Cesar, Connect Profiles): # Employees moves up; Employment and
+          Membership become yellow "Select all that apply" boxes, closed by default;
+          My Membership Status is gone from the Digest. */}
       <Box title="# Employees" hint="If applicable">
         <Option type="radio" name="org-emps" checked={emps === "none"} onChange={() => setEmps("none")} label="No Response" def />
         {EMPLOYEE_RANGES.map((r) => <Option key={r} type="radio" name="org-emps" checked={emps === r} onChange={() => setEmps(r)} label={r} />)}
       </Box>
-      {digest && <Box title="My Membership Status" hint="If applicable"><CheckList field="status" options={MEMBERSHIP_STATUSES} {...kit} /></Box>}
-      <Box title="# Members" hint="If applicable">
-        <CheckList field="members" options={MEMBER_OPTIONS} {...kit} allLabel="No Response" />
-        <Sub title="Annual Dues"><CheckList field="dues" options={DUES_OPTIONS} {...kit} allLabel="No Response" /></Sub>
-      </Box>
+      <GroupHead title="Employment" open={empOpen} onToggle={() => setEmpOpen((o) => !o)} />
+      {empOpen && (
+        <>
+          <Box title="Employment" hint="Select one, if applicable">
+            {[["none", "No Response"], ["offering", "Offering"], ["seeking", "Seeking"]].map(([id, label]) => (
+              <Option key={id} type="radio" name="org-emp-mode" checked={empMode === id} onChange={() => setEmpMode(id)} label={label} def={id === "none"} />
+            ))}
+          </Box>
+          <Box title="Employment Type">
+            <CheckList field="seeking" options={SEEKING_EMPLOYMENT} {...kit} allLabel="No Response" />
+            <Sub title="Employment Level"><CheckList field="level" options={CONN_LEVELS} {...kit} allLabel="No Response" /></Sub>
+            <Sub title="Minimum Compensation"><CheckList field="comp" options={CONN_COMP} {...kit} allLabel="No Response" /></Sub>
+          </Box>
+        </>
+      )}
+      <GroupHead title="Membership" open={memOpen} onToggle={() => setMemOpen((o) => !o)} />
+      {memOpen && (
+        <Box title="# Members" hint="If applicable">
+          <CheckList field="members" options={MEMBER_OPTIONS} {...kit} allLabel="No Response" />
+          <Sub title="Annual Dues"><CheckList field="dues" options={DUES_OPTIONS} {...kit} allLabel="No Response" /></Sub>
+        </Box>
+      )}
       {!digest && <DigestBox digest="My Connect Digest" />}
       <AdTypesBox {...kit} />
       <GroupedBox title="Categories" field="categories" groups={CATEGORY_GROUPS} {...kit} />
