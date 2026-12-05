@@ -5010,3 +5010,11 @@ body.pg-calc .pk-page { zoom: 1.07; }
 .pk-page input[type="radio"]:checked { background: radial-gradient(circle, var(--cg-red) 0 45%, #fff 50%); }
 .pk-page .pk-opt:not(.on) input[type="radio"] { border-color: var(--cg-blue); }
 .pk-barter.pk-barter-plain { border: 0; padding: 4px 0; max-width: none; }
+/* Dec 5 (Cesar): radios blue when not picked, burgundy when picked */
+.pk-page input[type="radio"] { border-color: var(--cg-blue) !important; }
+.pk-page input[type="radio"]:checked { border-color: var(--cg-red) !important; }
+/* Section 6 per Figma: cart bar spans the box, left-aligned; tighter note */
+.pk-last .pk-cartwrap { justify-content: flex-start !important; width: 100%; }
+.pk-last .pk-cart { width: 75% !important; max-width: none !important; justify-content: flex-start !important; }
+.pk-last .pk-barter-plain { gap: 8px; }
+.pk-last .pk-note ul { gap: 4px; }
